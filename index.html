@@ -321,7 +321,7 @@ body.pvon #labels .lb:not(.pvl){visibility:hidden!important}
       <li><b>혜성·왜소행성</b>: 핼리 혜성, 명왕성 등이 실제 궤도 위치에 보여요. 혜성은 태양 가까이 오면 꼬리가 자라요</li>
       <li><b>3인칭</b>: <kbd>V</kbd>로 내 우주인 보기 · 같은 페이지를 연 사람은 “함께 보기”에서 만나요</li>
     </ul>
-    <p class="muted">행성·태양·달 사진 지도: <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener" style="color:var(--accent-2)">Solar System Scope</a> (CC BY 4.0, NASA 자료 기반). 지구 낮·밤·구름 지도: NASA Blue Marble·Black Marble (three.js 예제 배포본). 별 목록: d3-celestial (BSD). 이웃 별 거리·움직임: <a href="https://github.com/astronexus/HYG-Database" target="_blank" rel="noopener" style="color:var(--accent-2)">HYG Database v3.8</a> (CC BY-SA 4.0). 혜성·왜소행성 궤도: JPL Small-Body Database. 우주복 3D: 닐 암스트롱 아폴로 11호 우주복 스캔 (Smithsonian 국립항공우주박물관, Open Access). 2050년 이후 행성 위치는 오차가 조금 커져요.</p>
+    <p class="muted">행성·태양·달 사진 지도: <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener" style="color:var(--accent-2)">Solar System Scope</a> (CC BY 4.0, NASA 자료 기반). 명왕성 지도: Askaniy Anpilogov, 뉴호라이즌스 자료 기반 (CC BY-NC-SA 3.0, Celestia). 지구 낮·밤·구름 지도: NASA Blue Marble·Black Marble (three.js 예제 배포본). 별 목록: d3-celestial (BSD). 이웃 별 거리·움직임: <a href="https://github.com/astronexus/HYG-Database" target="_blank" rel="noopener" style="color:var(--accent-2)">HYG Database v3.8</a> (CC BY-SA 4.0). 혜성·왜소행성 궤도: JPL Small-Body Database. 우주복 3D: 닐 암스트롱 아폴로 11호 우주복 스캔 (Smithsonian 국립항공우주박물관, Open Access). 2050년 이후 행성 위치는 오차가 조금 커져요.</p>
     <button class="btn primary" id="helpClose">시작하기</button>
   </div>
 </div>
@@ -342,6 +342,7 @@ const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const EL={
  mercury:[0.38709927,0.00000037,0.20563593,0.00001906,7.00497902,-0.00594749,252.25032350,149472.67411175,77.45779628,0.16047689,48.33076593,-0.12534081],
  venus:[0.72333566,0.00000390,0.00677672,-0.00004107,3.39467605,-0.00078890,181.97909950,58517.81538729,131.60246718,0.00268329,76.67984255,-0.27769418],
+ pluto:[39.48211675,-0.00031596,0.24882730,0.00005170,17.14001206,0.00004818,238.92903833,145.20780515,224.06891629,-0.04062942,110.30393684,-0.01183482],
  emb:[1.00000261,0.00000562,0.01671123,-0.00004392,-0.00001531,-0.01294668,100.46457166,35999.37244981,102.93768193,0.32327364,0,0],
  mars:[1.52371034,0.00001847,0.09339410,0.00007882,1.84969142,-0.00813131,-4.55343205,19140.30268499,-23.94362959,0.44441088,49.55953891,-0.29257343],
  jupiter:[5.20288700,-0.00011607,0.04838624,-0.00013253,1.30439695,-0.00183714,34.39644051,3034.74612775,14.72847983,0.21252668,100.47390909,0.20469106],
@@ -415,7 +416,11 @@ const BODIES={
  neptune:{ko:'해왕성',en:'Neptune',kind:'행성',R:24622,H:-6.87,col:[.6,.75,1],g:11.15,pole:[299.36,0,43.46,0],W:[253.18,536.3128492],
    facts:[['공전 주기','165년'],['하루','16시간 6분'],['구름 기온','-200°C'],['위성','16개']],
    desc:'태양에서 가장 먼 행성. 태양이 지구에서보다 900배 어둡지만 여전히 보름달보다 수백 배 밝아요.',ground:['#4466c9','#2b4697'],gas:true,sites:[['적도 구름',0,0],['남위 30도',-30,0]],
-   atm:{zen:0x1f3f9a,hor:0x5f8ce0,set:0x1a2c6a,str:0.65,BR:[0.08,0.3,1.0],BM:[0.25,0.3,0.45],G:0.7,I:0.6},rim:[0x6f9fff,0.45]}
+   atm:{zen:0x1f3f9a,hor:0x5f8ce0,set:0x1a2c6a,str:0.65,BR:[0.08,0.3,1.0],BM:[0.25,0.3,0.45],G:0.7,I:0.6},rim:[0x6f9fff,0.45]},
+ pluto:{ko:'명왕성',en:'Pluto',kind:'왜소행성',R:1188.3,H:-0.45,col:[.9,.82,.7],g:0.62,pole:[132.993,0,-6.163,0],W:[302.695,56.3625225],
+   facts:[['공전 주기','248년'],['하루','6.4일 (거꾸로 돎)'],['기온','약 -230°C'],['위성','5개 (가장 큰 것은 카론)']],
+   desc:'2015년 뉴호라이즌스호가 처음 가까이 지나간 왜소행성. 하트 모양 스푸트니크 평원은 얼어붙은 질소 빙하이고, 산은 물 얼음으로 되어 있어요. 태양은 아주 밝은 별처럼 작게 보여요.',
+   ground:['#e4d6c2','#b9a58c'],sites:[['스푸트니크 평원 (하트 모양 질소 빙하)',20,178],['라이트 산 (얼음 화산 후보)',-21,173],['크툴루 지역 (붉은 어두운 땅)',-10,110]]}
 };
 const ORDER=['sun','mercury','venus','earth','moon','mars','jupiter','saturn','uranus','neptune'];
 const PLANETS=['mercury','venus','earth','mars','jupiter','saturn','uranus','neptune'];
@@ -427,6 +432,7 @@ function positions(ms){ // heliocentric equatorial J2000, AU
   const emb=kepler(EL.emb,T), mg=moonGeo(d,T), mu=1/82.30;
   P.earth=[emb[0]-mg[0]*mu, emb[1]-mg[1]*mu, emb[2]-mg[2]*mu];
   P.moon=[P.earth[0]+mg[0], P.earth[1]+mg[1], P.earth[2]+mg[2]];
+  P.pluto=kepler(EL.pluto,T);
   return P;
 }
 function radec(ra,dec){ra*=D2R;dec*=D2R;const c=Math.cos(dec);return [c*Math.cos(ra),c*Math.sin(ra),Math.sin(dec)];}
@@ -692,7 +698,7 @@ groundScene.fog=new THREE.Fog(0x000000,60,1200);
 let groundMesh=null,ridgeMesh=null,rocks=null;
 const baseGroup=new THREE.Group();groundScene.add(baseGroup);
 const headlamp=new THREE.PointLight(0xfff1dd,0.9,45,1.6);groundScene.add(headlamp);
-const GTEX={earth:['g_earth.jpg','g_earth_n.jpg'],moon:['g_moon.jpg','g_moon_n.jpg'],mercury:['g_mercury.jpg','g_moon_n.jpg'],venus:['g_venus.jpg','g_venus_n.jpg'],mars:['g_mars.jpg','g_mars_n.jpg'],
+const GTEX={earth:['g_earth.jpg','g_earth_n.jpg'],moon:['g_moon.jpg','g_moon_n.jpg'],mercury:['g_mercury.jpg','g_moon_n.jpg'],venus:['g_venus.jpg','g_venus_n.jpg'],mars:['g_mars.jpg','g_mars_n.jpg'],pluto:['g_moon.jpg','g_moon_n.jpg'],
   jupiter:['g_jupiter.jpg'],saturn:['g_saturn.jpg'],uranus:['g_uranus.jpg'],neptune:['g_neptune.jpg']};
 const TILE=7; // metres per texture tile
 function terrainH(x,z,key){const r=Math.hypot(x,z);const k=smooth(70,420,r);if(k<=0)return 0;const amp=BODIES[key].gas?0:(key==='earth'?9:key==='venus'?7:14);
@@ -709,7 +715,7 @@ function buildGround(key){
   g.setAttribute('color',new THREE.BufferAttribute(cols,3));g.computeVertexNormals();
   fallback.repeat.set(1/10,1/10);
   const mat=new THREE.MeshStandardMaterial({map:fallback,vertexColors:true,roughness:b.gas?1:0.96,metalness:0,normalScale:new THREE.Vector2(1.3,1.3)});
-  groundMesh=new THREE.Mesh(g,mat);groundMesh.receiveShadow=true;groundScene.add(groundMesh);
+  if(key==='pluto')mat.color.setRGB(1.12,1.0,0.84);groundMesh=new THREE.Mesh(g,mat);groundMesh.receiveShadow=true;groundScene.add(groundMesh);
   const files=GTEX[key];
   loadTex(files[0],t=>{t.wrapS=t.wrapT=THREE.RepeatWrapping;if(state.body!==key)return;mat.map=t;mat.needsUpdate=true;if(rocks){rocks.material.map=t;rocks.material.needsUpdate=true;}},true);
   if(files[1])loadTex(files[1],t=>{t.wrapS=t.wrapT=THREE.RepeatWrapping;if(state.body!==key)return;mat.normalMap=t;mat.needsUpdate=true;if(rocks){rocks.material.normalMap=t;rocks.material.needsUpdate=true;}});
@@ -803,10 +809,10 @@ function updateSky(){
     const loc=tmpV.set(...dir).applyMatrix3(Mrot3).clone();
     info[k]={dist:it.d,mag:m,phase,dir,loc,ang,rr};
   });
-  const own=ORDER.indexOf(state.body);pa.setXYZ(own,0,-9999,0);ma.setX(own,99);skyBodies[state.body].mesh.visible=false;
-  if(skyBodies[state.body].ring)skyBodies[state.body].ring.visible=false;
+  const own=ORDER.indexOf(state.body);if(own>=0){pa.setXYZ(own,0,-9999,0);ma.setX(own,99);skyBodies[state.body].mesh.visible=false;}
+  if(own>=0&&skyBodies[state.body].ring)skyBodies[state.body].ring.visible=false;
   for(const k of ORDER)if(k!==state.body&&skyBodies[k].ring)skyBodies[k].ring.visible=true;
-  if(skyBodies[state.body].glow)skyBodies[state.body].glow.visible=false;
+  if(own>=0&&skyBodies[state.body].glow)skyBodies[state.body].glow.visible=false;
   pa.needsUpdate=ma.needsUpdate=true;
   // atmosphere
   sunLocal.copy(info.sun.loc);
@@ -1537,7 +1543,7 @@ function updateSmall(mode){const ms=state.ms;const on=state.layers.extra!==false
     const S=smallSys[o.key],K=smallSky[o.key];
     const sysOn=mode==='system'&&on,skyOn=mode==='ground'&&on;
     S.orb.visible=S.head.visible=sysOn;if(S.tail)S.tail.visible=false;
-    K.head.visible=skyOn;if(K.tail)K.tail.visible=false;
+    K.head.visible=skyOn&&o.key!==state.body;if(K.tail)K.tail.visible=false;
     if(sysOn){const toS=v=>v.multiplyScalar(SYS_AU).applyMatrix4(sysFrame);S.pos.copy(toS(new THREE.Vector3(...p)));S.head.position.copy(S.pos);
       if(S.tail&&L>0){const hd=new THREE.Vector3(...p);fillTail(S.tail,hd,anti,back,L,toS,L*SYS_AU/Math.max(0.1,S.pos.distanceTo(sCam.position))*(innerHeight/2)/Math.tan(sCam.fov*D2R/2));}}
     if(skyOn){const here=P[state.body];const d=sub(p,here);const dd=len(d);smallInfo[o.key].d=dd;smallInfo[o.key].mag=smallMag(o,r,dd);
@@ -1547,7 +1553,7 @@ function updateSmall(mode){const ms=state.ms;const on=state.layers.extra!==false
     else if(mode==='system'){const here=P.earth;const d=sub(p,here);smallInfo[o.key].d=len(d);smallInfo[o.key].mag=smallMag(o,r,len(d));}
   }}
 function layoutSmallLabels(){const mode=state.mode;const on=state.layers.extra!==false&&state.layers.bodyNames;const v=new THREE.Vector3();
-  for(const o of SMALL){let show=on&&(mode==='ground'||mode==='system');
+  for(const o of SMALL){let show=on&&(mode==='ground'||mode==='system')&&!(mode==='ground'&&o.key===state.body);
     if(show&&mode==='ground'){const i=smallInfo[o.key];if(!i||!i.loc||(state.layers.ground&&i.loc.y<-0.01))show=false;else v.copy(i.loc).multiplyScalar(700);if(show&&place(o.el,v,bgCam,true))o.el.style.transform+=' translate(8px,-8px)';else place(o.el,v,bgCam,false);continue;}
     if(show){const S=smallSys[o.key];if(place(o.el,S.pos,sCam,true))o.el.style.transform+=' translate(8px,-8px)';continue;}
     place(o.el,v,bgCam,false);}}
@@ -1758,15 +1764,83 @@ function updatePeers(dt){const v=new THREE.Vector3();const seen=new Set();
 
 /* ============================ SPACESHIP FLIGHT ============================ */
 // Flies inside the solar-system view (scene units: 40 per AU). Planets keep moving on their real orbits while you fly.
-const ship=(()=>{const g=new THREE.Group();const white=new THREE.MeshStandardMaterial({color:0xe8ecf2,metalness:.4,roughness:.35});const acc=new THREE.MeshStandardMaterial({color:0xffc874,metalness:.3,roughness:.4,emissive:0x442200,emissiveIntensity:.4});
-  const body=new THREE.Mesh(new THREE.CylinderGeometry(.22,.3,1.6,16),white);body.rotation.x=-Math.PI/2;g.add(body);
-  const nose=new THREE.Mesh(new THREE.ConeGeometry(.22,.7,16),acc);nose.rotation.x=-Math.PI/2;nose.position.z=-1.15;g.add(nose);
-  const cab=new THREE.Mesh(new THREE.SphereGeometry(.17,12,8),new THREE.MeshStandardMaterial({color:0x223344,emissive:0x5fa8ff,emissiveIntensity:.7,metalness:.8,roughness:.1}));cab.position.set(0,.18,-.55);g.add(cab);
-  for(const s of [-1,1]){const w=new THREE.Mesh(new THREE.BoxGeometry(1.1,.05,.55),acc);w.position.set(s*.6,0,.35);w.rotation.z=s*0.12;g.add(w);
-    const t=new THREE.Mesh(new THREE.BoxGeometry(.05,.45,.4),white);t.position.set(s*1.12,.18,.45);g.add(t);}
-  const flame=new THREE.Mesh(new THREE.ConeGeometry(.2,1.2,12,1,true),new THREE.MeshBasicMaterial({color:0x8fd0ff,transparent:true,opacity:.8,blending:THREE.AdditiveBlending,depthWrite:false}));flame.rotation.x=-Math.PI/2;flame.position.z=1.4;g.add(flame);g.userData.flame=flame;
-  g.scale.setScalar(0.012);g.visible=false;sysScene.add(g);return g;})();
-const fly={on:false,pos:new THREE.Vector3(),q:new THREE.Quaternion(),thr:0.35,boost:false,warp:0,target:null,turn:{x:0,y:0},landNear:null,camOff:new THREE.Vector3(0,0.016,0.07)};
+const ship=(()=>{const g=new THREE.Group();
+  // a crew capsule + service module + four solar wings, modelled after real deep-space crew ships
+  const cv=(w,h,draw)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');draw(x,w,h);const t=new THREE.CanvasTexture(c);t.anisotropy=4;return t;};
+  const rnd=(()=>{let s=7;return()=>(s=(s*16807)%2147483647)/2147483647;})();
+  const foilTex=cv(512,256,(x,w,h)=>{x.fillStyle='#b8862e';x.fillRect(0,0,w,h);
+    for(let i=0;i<900;i++){const cx=rnd()*w,cy=rnd()*h,r=6+rnd()*22;x.beginPath();x.moveTo(cx+r*(rnd()-.5)*2,cy+r*(rnd()-.5)*2);for(let k=0;k<4;k++)x.lineTo(cx+r*(rnd()-.5)*2,cy+r*(rnd()-.5)*2);x.closePath();
+      const l=40+rnd()*60;x.fillStyle=`hsla(${36+rnd()*10},${55+rnd()*25}%,${l}%,${.25+rnd()*.35})`;x.fill();}
+    x.strokeStyle='rgba(60,40,10,.55)';x.lineWidth=2;for(let i=1;i<8;i++){x.beginPath();x.moveTo(i*w/8,0);x.lineTo(i*w/8,h);x.stroke();}
+    x.beginPath();x.moveTo(0,h*.5);x.lineTo(w,h*.5);x.stroke();});
+  foilTex.wrapS=THREE.RepeatWrapping;
+  const panelTex=cv(512,256,(x,w,h)=>{x.fillStyle='#e9ecef';x.fillRect(0,0,w,h);
+    for(let i=0;i<24;i++)for(let j=0;j<8;j++){const v=225+Math.floor(rnd()*24);x.fillStyle=`rgb(${v},${v+2},${v+5})`;x.fillRect(i*w/24+1,j*h/8+1,w/24-2,h/8-2);}
+    x.fillStyle='rgba(40,44,52,.85)';for(let i=0;i<24;i+=6)x.fillRect(i*w/24+4,h*.12,6,h*.1);
+    x.fillStyle='#c33';x.fillRect(w*.08,h*.55,w*.1,h*.06);x.fillStyle='#2a4e9a';x.fillRect(w*.58,h*.55,w*.1,h*.06);});
+  panelTex.wrapS=THREE.RepeatWrapping;
+  const solarTex=cv(256,256,(x,w,h)=>{x.fillStyle='#0b1636';x.fillRect(0,0,w,h);const n=8;
+    for(let i=0;i<n;i++)for(let j=0;j<n;j++){const gr=x.createLinearGradient(0,j*h/n,0,(j+1)*h/n);gr.addColorStop(0,'#1d3a8a');gr.addColorStop(1,'#0e1f55');x.fillStyle=gr;x.fillRect(i*w/n+2,j*h/n+2,w/n-4,h/n-4);}
+    x.strokeStyle='#9aa3b5';x.lineWidth=3;x.strokeRect(1.5,1.5,w-3,h-3);});
+  // reflections: dark space, the Sun, a faint blue planet glow
+  let env=null;try{const et=cv(256,128,(x,w,h)=>{x.fillStyle='#05070c';x.fillRect(0,0,w,h);const gr=x.createLinearGradient(0,h*.55,0,h);gr.addColorStop(0,'rgba(40,70,120,0)');gr.addColorStop(1,'rgba(70,120,200,.55)');x.fillStyle=gr;x.fillRect(0,0,w,h);
+      const s=x.createRadialGradient(w*.3,h*.35,0,w*.3,h*.35,22);s.addColorStop(0,'#fff');s.addColorStop(.25,'rgba(255,240,215,.9)');s.addColorStop(1,'rgba(255,220,180,0)');x.fillStyle=s;x.fillRect(0,0,w,h);});
+    et.mapping=THREE.EquirectangularReflectionMapping;const pm=new THREE.PMREMGenerator(renderer);env=pm.fromEquirectangular(et).texture;pm.dispose();}catch(e){}
+  const M=(o)=>{const m=new THREE.MeshStandardMaterial(o);if(env){m.envMap=env;m.envMapIntensity=o.ei||1;}return m;};
+  const hull=M({map:panelTex,metalness:.35,roughness:.42,ei:.9});
+  const foil=M({map:foilTex,metalness:.92,roughness:.3,ei:1.4});
+  const dark=M({color:0x2b2e34,metalness:.5,roughness:.55});
+  const steel=M({color:0xb9bec6,metalness:.9,roughness:.25,ei:1.2});
+  const nozzleM=M({color:0x4a4b50,metalness:.85,roughness:.32,side:THREE.DoubleSide,ei:1.1});
+  const solar=M({map:solarTex,metalness:.55,roughness:.22,ei:1.6,side:THREE.DoubleSide});
+  const glass=M({color:0x0a1220,metalness:1,roughness:.06,ei:2});
+  const add=(geo,mat,f)=>{const m=new THREE.Mesh(geo,mat);if(f)f(m);g.add(m);return m;};
+  const toFwd=m=>{m.rotation.x=-Math.PI/2;}; // lathe/cylinder +y -> forward (-z)
+  // crew capsule (cone with a docking port), heat shield rim
+  const cap=new THREE.LatheGeometry([[0,0],[.62,0],[.63,.04],[.6,.1],[.25,.92],[.2,.97],[0,.97]].map(p=>new THREE.Vector2(p[0],p[1])),48);
+  add(cap,hull,m=>{toFwd(m);m.position.z=-.36;});
+  add(new THREE.CylinderGeometry(.14,.16,.16,24),steel,m=>{toFwd(m);m.position.z=-.36-1.03;});
+  add(new THREE.TorusGeometry(.15,.025,8,24),dark,m=>{m.position.z=-.36-1.11;});
+  for(let i=0;i<4;i++){const a=-0.55+i*0.37;const w=add(new THREE.PlaneGeometry(.13,.1),glass);const r=.45;w.position.set(Math.sin(a)*r,Math.cos(a)*r*.9+.02,-.36-.42);w.lookAt(w.position.clone().add(new THREE.Vector3(Math.sin(a),Math.cos(a),-.45)));}
+  for(let i=0;i<4;i++){const a=i*Math.PI/2+Math.PI/4;add(new THREE.BoxGeometry(.07,.07,.07),dark,m=>{m.position.set(Math.cos(a)*.44,Math.sin(a)*.44,-.36-.3);});}
+  add(new THREE.CylinderGeometry(.63,.63,.1,48),dark,m=>{toFwd(m);m.position.z=-.31;});
+  // service module in gold insulation foil, white band, radiators
+  add(new THREE.CylinderGeometry(.6,.6,1.0,48,1),foil,m=>{toFwd(m);m.position.z=.24;});
+  add(new THREE.CylinderGeometry(.615,.615,.12,48),hull,m=>{toFwd(m);m.position.z=-.2;});
+  add(new THREE.CylinderGeometry(.5,.58,.12,48),dark,m=>{toFwd(m);m.position.z=.8;});
+  for(let i=0;i<8;i++){const a=i*Math.PI/4;add(new THREE.BoxGeometry(.05,.05,.6),steel,m=>{m.position.set(Math.cos(a)*.61,Math.sin(a)*.61,.25);});}
+  // main engine bell + 8 small thrusters
+  const bell=new THREE.LatheGeometry([[.13,0],[.15,.05],[.2,.18],[.28,.38],[.34,.55]].map(p=>new THREE.Vector2(p[0],p[1])),40);
+  add(bell,nozzleM,m=>{m.rotation.x=Math.PI/2;m.position.z=.86;});
+  add(new THREE.CylinderGeometry(.16,.22,.12,24),dark,m=>{toFwd(m);m.position.z=.88;});
+  for(let i=0;i<8;i++){const a=i*Math.PI/4+Math.PI/8;add(new THREE.ConeGeometry(.045,.12,12,1,true),nozzleM,m=>{m.rotation.x=Math.PI/2;m.position.set(Math.cos(a)*.42,Math.sin(a)*.42,.9);});}
+  // four solar wings (three panels each), swept slightly back, facing aft so you see them from the chase camera
+  const tips=[];
+  for(let w=0;w<4;w++){const a=Math.PI/4+w*Math.PI/2;const wing=new THREE.Group();wing.rotation.z=a;wing.position.z=.62;
+    const boom=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,.3,8),steel);boom.rotation.z=Math.PI/2;boom.position.x=.72;wing.add(boom);
+    const arm=new THREE.Group();arm.position.x=.86;arm.rotation.y=-0.16;wing.add(arm);
+    for(let p=0;p<3;p++){const pn=new THREE.Mesh(new THREE.BoxGeometry(.5,.44,.018),[steel,steel,steel,steel,solar,solar]);pn.position.x=.27+p*.53;arm.add(pn);
+      const hinge=new THREE.Mesh(new THREE.BoxGeometry(.03,.46,.03),steel);hinge.position.x=.53*p+.005;arm.add(hinge);}
+    const tip=new THREE.Mesh(new THREE.SphereGeometry(.025,8,6),new THREE.MeshBasicMaterial({color:w<2?0xff3b3b:0x3bff6b}));tip.position.x=.27+2*.53+.27;arm.add(tip);tips.push(tip);
+    g.add(wing);}
+  // engine plume: hot core + expanding blue-white glow; intensity follows the throttle
+  const PV=`varying float vT;uniform float uH;void main(){vT=clamp(-position.y/uH,0.0,1.0);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`;
+  const PF=`varying float vT;uniform float uI;uniform vec3 uC0,uC1;void main(){float a=pow(1.0-vT,1.6)*uI;gl_FragColor=vec4(mix(uC0,uC1,pow(vT,0.7))*a,a);}`;
+  const plume=new THREE.Group();plume.position.z=1.4;g.add(plume);
+  const mkP=(r0,r1,h,c0,c1,i)=>{const geo=new THREE.CylinderGeometry(r0,r1,h,28,1,true);geo.translate(0,-h/2,0);
+    const m=new THREE.Mesh(geo,new THREE.ShaderMaterial({uniforms:{uH:{value:h},uI:{value:i},uC0:{value:new THREE.Color(c0)},uC1:{value:new THREE.Color(c1)}},vertexShader:PV,fragmentShader:PF,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));
+    m.rotation.x=-Math.PI/2;m.userData.i=i;plume.add(m);return m;};
+  const p1=mkP(.3,.55,2.6,0x9fc4ff,0x2a4cff,.55),p2=mkP(.16,.22,1.4,0xffffff,0x9fd0ff,1.0);
+  const glowS=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTexture('rgba(255,255,255,1)','rgba(120,170,255,.35)'),blending:THREE.AdditiveBlending,depthWrite:false,transparent:true}));glowS.scale.set(1.3,1.3,1);glowS.position.z=1.42;g.add(glowS);
+  g.userData.setThrust=(thr,boost,t)=>{const s=0.25+thr*1.4*(boost?1.7:1)+Math.random()*0.08;plume.scale.set(1,s,1);
+    for(const m of [p1,p2])m.material.uniforms.uI.value=m.userData.i*(0.45+0.55*Math.min(1,thr*1.3))*(boost?1.3:1);
+    glowS.material.opacity=0.5+0.5*thr;glowS.scale.setScalar(0.9+thr*0.8);
+    const blink=(t%1.2)<0.12;for(const tp of tips)tp.visible=blink;};
+  g.userData.flame=null;
+  g.scale.setScalar(0.009);g.visible=false;sysScene.add(g);
+  const sunL=new THREE.DirectionalLight(0xfff4e6,2.2);sunL.position.set(0,0,0);sysScene.add(sunL);sysScene.add(sunL.target);sunL.target=g;
+  return g;})();
+const fly={on:false,pos:new THREE.Vector3(),q:new THREE.Quaternion(),thr:0.35,boost:false,warp:0,target:null,turn:{x:0,y:0},landNear:null,camOff:new THREE.Vector3(0,0.02,0.09),landing:null};
 state.fly=fly;
 // speed: scene units / real second, exponential in throttle (0..1)
 const flySpeed=()=>Math.pow(10,fly.thr*6.5-4.5)*(fly.boost?8:1);
@@ -1774,7 +1848,23 @@ const unitsToKmS=u=>u/SYS_AU*AU;
 function fmtSpeed(u){const km=unitsToKmS(u);const c=km/299792.458;if(c>=0.5)return `빛의 ${c<10?c.toFixed(1):Math.round(c)}배`;if(km>=1e4)return `초속 ${Math.round(km/1e4).toLocaleString('ko-KR')}만 km`;return `초속 ${Math.round(km).toLocaleString('ko-KR')} km`;}
 const DESTS=[...ORDER.filter(k=>k!=='sun'),'sun','~ceres','~pluto','~eris','~halley','~encke','~swift'];
 function targetPos(t){if(!t)return null;if(t[0]==='~')return smallSys[t.slice(1)]&&smallSys[t.slice(1)].pos;return sysBodies[t]&&sysBodies[t].pos;}
-function targetR(t){if(t[0]==='~')return 0.03;return sysRadius(t);}
+function targetR(t){if(t==='~pluto')return sysRadius('pluto');if(t[0]==='~')return 0.03;return sysRadius(t);}
+// which ground a destination lets you land on
+function landKey(t){if(!t)return null;if(t==='~pluto')return 'pluto';if(t[0]==='~'||t==='sun')return null;return BODIES[t]&&BODIES[t].sites?t:null;}
+// Pluto as a real sphere (New Horizons-based map) once you fly close; far away it stays the small-body marker
+const plutoMesh=(()=>{const m=new THREE.Mesh(sphereGeo,bodyMat('pluto'));m.matrixAutoUpdate=false;m.visible=false;sysScene.add(m);
+  loadTex('pluto.jpg',t=>{m.material.uniforms.map.value=t;},true);return m;})();
+function updatePlutoMesh(){const S=smallSys.pluto;if(!S)return;const near=state.mode==='system'&&sCam.position.distanceTo(S.pos)<40;plutoMesh.visible=near;if(S.head)S.head.visible=S.head.visible&&!near;
+  if(!near)return;const r=sysRadius('pluto');const tmp=new THREE.Matrix4();bodyMatrix('pluto',new THREE.Vector3(),1,tmp);const R0=new THREE.Matrix4().extractRotation(tmp);
+  plutoMesh.matrix.multiplyMatrices(sysFrame,R0).scale(new THREE.Vector3(r,r,r)).setPosition(S.pos);plutoMesh.matrixWorldNeedsUpdate=true;
+  const u=plutoMesh.material.uniforms;u.uSunDir.value.copy(S.pos).negate().normalize();u.uAmb.value=0.05;}
+function bodyCenter(k){return k==='pluto'?(smallSys.pluto&&smallSys.pluto.pos):sysBodies[k]&&sysBodies[k].pos;}
+// where on the body the ship is coming down: latitude/longitude under the ship, named after the closest known site
+function touchdown(k){const c=bodyCenter(k);const d=fly.pos.clone().sub(c).normalize().applyMatrix4(new THREE.Matrix4().copy(sysFrame).transpose());
+  const f=bodyFrame(k,state.ms);const v=[d.x,d.y,d.z];const lat=Math.asin(clamp(dot(v,f.P),-1,1))*R2D;const lon=Math.atan2(dot(v,f.Y),dot(v,f.X))*R2D;
+  const b=BODIES[k];let best=null,bd=1e9;for(const s of b.sites){const a=radec(s[2],s[1]),q=radec(lon,lat);const ang=Math.acos(clamp(dot(a,q),-1,1))*R2D;if(ang<bd){bd=ang;best=s;}}
+  if(k==='earth'||bd<20)return {lat:best[1],lon:best[2],site:best[0]};
+  const f1=x=>Math.round(Math.abs(x));return {lat:+lat.toFixed(2),lon:+lon.toFixed(2),site:`착륙 지점 (${lat>=0?'북위':'남위'} ${f1(lat)}°, ${lon>=0?'동경':'서경'} ${f1(lon)}°)`};}
 function targetName(t){return t[0]==='~'?SMALLBY[t.slice(1)].ko:BODIES[t].ko;}
 // HUD
 const flyHud=document.createElement('div');flyHud.id='flyHud';flyHud.className='glass';flyHud.hidden=true;document.body.appendChild(flyHud);
@@ -1791,7 +1881,7 @@ function renderFlyHud(){flyHud.replaceChildren();
   const row4=el('button',{class:'btn primary',id:'fLand',hidden:'',onclick:landNow},'착륙');
   row1.append(el('span',{style:'flex:1'}),row4);flyHud.append(row1,row2,row3);layoutOverlays();}
 function startFly(){if(state.travel)return;if(state.mode!=='system')setMode('system');closeInfo();
-  const e=sysBodies[state.body==='moon'?'moon':state.body].pos;const r=sysRadius(state.body);
+  const e=(bodyCenter(state.body)||new THREE.Vector3()).clone();const r=sysRadius(state.body);
   if(!fly.target)fly.target=state.body==='earth'?'moon':'earth';const tp0=targetPos(fly.target)||new THREE.Vector3();const sunDir=tp0.clone().sub(e).normalize();fly.pos.copy(e).addScaledVector(sunDir,r*2.2).add(new THREE.Vector3(0,r*0.5,0));
   const m=new THREE.Matrix4().lookAt(fly.pos,fly.pos.clone().addScaledVector(sunDir,-1).add(new THREE.Vector3(0,-0.2,0)),new THREE.Vector3(0,1,0));fly.q.setFromRotationMatrix(m);
   fly.on=true;fly.thr=0.42;ship.visible=true;if(!fly.target)fly.target=state.body==='earth'?'moon':'earth';{const tp=targetPos(fly.target);if(tp)fly.q.setFromRotationMatrix(new THREE.Matrix4().lookAt(fly.pos,tp,new THREE.Vector3(0,1,0)));}
@@ -1801,8 +1891,7 @@ function startFly(){if(state.travel)return;if(state.mode!=='system')setMode('sys
 function stopFly(){fly.on=false;ship.visible=false;flyHud.hidden=true;flyTgt.hidden=true;fly.warp=0;$('#flyBtn').textContent='🚀 우주선 조종';
   state.sys.target.copy(fly.pos);state.sys.dist=0.5;state.sys.focus='__free';layoutOverlays();}
 function alignToTarget(){const p=targetPos(fly.target);if(!p)return;const m=new THREE.Matrix4().lookAt(fly.pos,p,new THREE.Vector3(0,1,0));fly.alignTo=new THREE.Quaternion().setFromRotationMatrix(m);}
-function landNow(){const k=fly.landNear;if(!k)return;
-  const b=BODIES[k];const s=b.sites[0];stopFly();startTravelLanding(k,{lat:s[1],lon:s[2],site:s[0]});}
+function landNow(){const k=fly.landNear;if(!k)return;const o=touchdown(k);fly.landing=null;stopFly();startTravelLanding(k,o);}
 function startTravelLanding(k,o){const f=$('#fade');const atm=BODIES[k].atm;const c=atm?'#'+new THREE.Color(atm.hor).getHexString():'#dfe6f2';
   f.style.transition='opacity .4s';f.style.background=`radial-gradient(circle at 50% 70%, #ffffff 0%, ${c} 60%, ${c} 100%)`;f.style.opacity='0.92';
   setTimeout(()=>{setPlace(k,o.lat,o.lon,o.site);state.yaw=180*D2R;state.pitch=20*D2R;state.fov=70;setMode('ground');f.style.transition='opacity 1.4s';requestAnimationFrame(()=>requestAnimationFrame(()=>{f.style.opacity='0';}));},420);}
@@ -1816,23 +1905,24 @@ function updateFly(dt){if(!fly.on)return;
   const dq=new THREE.Quaternion().setFromEuler(new THREE.Euler(pitch*dt*1.4,yaw*dt*1.4,roll*dt*1.6,'YXZ'));fly.q.multiply(dq).normalize();
   const fwd=new THREE.Vector3(0,0,-1).applyQuaternion(fly.q);let sp=flySpeed();
   // auto-braking: when heading for the chosen target, never go faster than covers the remaining gap in ~2.5 s
-  fly.braking=false;{const tp=targetPos(fly.target);if(tp){const to=tp.clone().sub(fly.pos);const dc=to.length();const gap=Math.max(0,dc-targetR(fly.target)*1.6);
+  fly.braking=false;{const tp=targetPos(fly.target);if(tp){const to=tp.clone().sub(fly.pos);const dc=to.length();const lk=landKey(fly.target);const gap=Math.max(0,dc-targetR(fly.target)*(lk?1.0:1.6));
     // homing: once roughly pointed at the target and not steering by hand, the ship trims its course onto it
     if(dc>1e-9&&fwd.dot(to)/dc>0.5&&!yaw&&!pitch&&!roll&&!fly.alignTo){const m=new THREE.Matrix4().lookAt(fly.pos,tp,new THREE.Vector3(0,1,0).applyQuaternion(fly.q));const qt=new THREE.Quaternion().setFromRotationMatrix(m);fly.q.slerp(qt,Math.min(1,dt*1.2));fwd.set(0,0,-1).applyQuaternion(fly.q);}
-    if(dc>1e-9&&fwd.dot(to)/dc>0.2){const cap=Math.max(gap/2.5,targetR(fly.target)*0.05);if(sp>cap){sp=cap;fly.braking=true;}}
-    if(dc<targetR(fly.target)*2.2&&fly.arrived!==fly.target){fly.arrived=fly.target;toast([el('b',{},`${targetName(fly.target)}에 도착했어요`),el('span',{},BODIES[fly.target]&&BODIES[fly.target].sites?' · 아래 착륙 버튼을 누르면 내려가요':' · 주위를 돌아보세요')],4);}
+    if(dc>1e-9&&fwd.dot(to)/dc>0.2){const cap=Math.max(gap/2.5,targetR(fly.target)*(lk?0.12:0.05));if(sp>cap){sp=cap;fly.braking=true;}}
+    if(dc<targetR(fly.target)*2.2&&fly.arrived!==fly.target){fly.arrived=fly.target;toast([el('b',{},`${targetName(fly.target)}에 도착했어요`),el('span',{},lk?' · 지표면으로 내려가요':' · 주위를 돌아보세요')],4);}
+    if(lk&&dc<targetR(fly.target)*1.1&&fwd.dot(to)/dc>0){const o=touchdown(lk);toast([el('b',{},`${BODIES[lk].ko} 착륙!`),el('span',{},' '+o.site)],4);fly.landing=null;stopFly();startTravelLanding(lk,o);return;}
     if(dc>targetR(fly.target)*4&&fly.arrived===fly.target)fly.arrived=null;}}
   fly.pos.addScaledVector(fwd,sp*dt);
   // bodies: keep outside, offer landing
   fly.landNear=null;let minD=1e9,nearK=null;
-  for(const k of ORDER){const p=sysBodies[k].pos;if(!p)continue;const r=sysRadius(k);const d=fly.pos.distanceTo(p);
+  for(const k of [...ORDER,'pluto']){const p=bodyCenter(k);if(!p)continue;const r=sysRadius(k);const d=fly.pos.distanceTo(p);
     if(d<r*1.02){fly.pos.copy(p).addScaledVector(fly.pos.clone().sub(p).normalize(),r*1.02);if(k==='sun'){toast([el('b',{},'앗 뜨거워!'),el('span',{},' 태양 표면은 약 5,500°C예요. 우주선을 뒤로 돌려요.')],3);fly.q.multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),Math.PI));}}
     if(d/r<minD){minD=d/r;nearK=k;}
     if(k!=='sun'&&d<r*2.2&&BODIES[k].sites)fly.landNear=k;}
   const lb=document.getElementById('fLand');if(lb){lb.hidden=!fly.landNear;if(fly.landNear)lb.textContent=BODIES[fly.landNear].ko+'에 착륙';}
   // ship + camera
-  ship.position.copy(fly.pos);ship.quaternion.copy(fly.q);const fl=ship.userData.flame;fl.scale.set(1,0.4+fly.thr*1.6*(fly.boost?1.8:1)+Math.random()*0.15,1);fl.material.opacity=0.5+0.4*fly.thr;
-  const cam=fly.camOff.clone().applyQuaternion(fly.q);sCam.position.copy(fly.pos).add(cam);const up=new THREE.Vector3(0,1,0).applyQuaternion(fly.q);sCam.up.copy(up);sCam.lookAt(fly.pos.clone().addScaledVector(fwd,0.6).addScaledVector(up,0.012));sCam.up.set(0,1,0);
+  ship.position.copy(fly.pos);ship.quaternion.copy(fly.q);ship.userData.setThrust(fly.braking?0.08:fly.thr,fly.boost,performance.now()/1000);
+  const cam=(innerWidth<=640?new THREE.Vector3(0,0.03,0.14):fly.camOff).clone().applyQuaternion(fly.q);sCam.position.copy(fly.pos).add(cam);const up=new THREE.Vector3(0,1,0).applyQuaternion(fly.q);sCam.up.copy(up);const narrow=innerWidth<=640;sCam.lookAt(fly.pos.clone().addScaledVector(fwd,0.6).addScaledVector(up,narrow?-0.13:0.0));sCam.up.set(0,1,0);
   fly.warp=clamp((Math.log10(sp)+1)/2.5,0,1);sCam.fov=55+20*fly.warp;sCam.updateProjectionMatrix();bgCam.fov=sCam.fov;bgCam.quaternion.copy(sCam.quaternion);bgCam.position.set(0,0,0);bgCam.updateProjectionMatrix();
   // HUD numbers
   const sEl=document.getElementById('fSpd');if(sEl)sEl.textContent=fmtSpeed(sp)+(fly.braking?' · 도착 전 자동 감속':fly.boost?' · 부스트':'');
@@ -2340,7 +2430,7 @@ function frame(now){
     if(lounge.on)updateLounge(dt);else if(fly.on)updateFly(dt);else applySysCam();
   }
   starMat.uniforms.uTime.value=bodyPtsMat.uniforms.uTime.value=now/1000;updateToast(dt);
-  if(state.mode!=='ground')updateSmall(state.mode==='system'?'system':'none');
+  if(state.mode!=='ground')updateSmall(state.mode==='system'?'system':'none');updatePlutoMesh();
   updateSysTrails();
   if(pv.on)updatePV(dt);
   renderer.clear();if(pv.on){pvStars();renderer.render(pvBg,bgCam);renderer.clearDepth();renderer.render(pvScene,pvCam);}else{renderer.render(bgScene,bgCam);renderer.clearDepth();}
