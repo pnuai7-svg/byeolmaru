@@ -161,7 +161,7 @@ body.clean #cleanBtn{background:rgba(10,14,26,.55)}
 #pad,#jumpBtn{opacity:.5;transition:opacity .2s}#pad:active,#jumpBtn:active{opacity:1}
 @media (max-width:640px){
   #where{padding-right:118px}#where .brand{display:none}#where .meta{font-size:12px}
-  #modes button{padding:7px 10px;font-size:13px}
+  #modes button{padding:7px 7px;font-size:12.5px;white-space:nowrap;flex:1 1 auto}#modes{width:100%;box-sizing:border-box}
   #timebar{flex-wrap:nowrap;width:100%;box-sizing:border-box}#speedLbl{min-width:0;font-size:12px;white-space:nowrap}#timebar button{white-space:nowrap}#dt{flex:1 1 auto;min-width:0;width:auto}
   #btnRow{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none;padding-bottom:2px}#btnRow::-webkit-scrollbar{display:none}
   #btnRow>*{flex:0 0 auto;white-space:nowrap;padding:8px 12px;font-size:13px}
@@ -183,6 +183,28 @@ body.lounge #labels .lb:not(.peer){visibility:hidden!important}
 @keyframes inFade{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){#intro{animation:none}}
 #placePanel .x{position:absolute;right:8px;top:6px;border:0;background:none;font-size:22px;line-height:1;color:var(--ink-dim);padding:4px 8px;border-radius:8px}#placePanel .x:hover{background:rgba(255,255,255,.08);color:var(--ink)}
+#pv{position:fixed;inset:0;pointer-events:none;z-index:3}
+#pv>*{pointer-events:auto}
+#pv .pvtop{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:5px;max-width:calc(100vw - 24px);box-sizing:border-box}
+#pv .pvtabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}#pv .pvtabs::-webkit-scrollbar{display:none}
+#pv .pvtabs button{border:0;background:none;color:var(--ink-dim);padding:9px 14px;border-radius:9px;font-size:15px;white-space:nowrap}
+#pv .pvtabs button[aria-selected="true"]{background:rgba(255,200,116,.16);color:var(--accent)}
+#pv .pvtop .x{border:0;background:none;color:var(--ink-dim);font-size:22px;padding:4px 10px}
+#pv .pvcard{position:fixed;right:max(16px,env(safe-area-inset-right,0px));top:84px;bottom:84px;width:min(380px,calc(100vw - 32px));overflow:auto;padding:18px 20px;box-sizing:border-box}
+#pv .pvhead{display:flex;align-items:baseline;gap:10px}#pv h2{margin:0;font-family:var(--f-display);font-weight:400;font-size:30px}
+#pv .pvdesc{margin:8px 0 6px;line-height:1.65}
+#pv .pvnote{margin:6px 0 10px;padding-left:18px;line-height:1.65;font-size:14px;color:var(--ink)}#pv .pvnote li{margin:4px 0}
+#pv dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:8px 0 12px;font-size:13.5px}#pv dt{color:var(--ink-dim)}#pv dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+#pv .pvact{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#pv .pvact .chip{display:inline-flex;gap:4px;align-items:center;padding:6px 10px}
+#pv .pvsrc{font-size:11px;margin-top:10px}
+#pv .pvhint{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 24px);font-size:12px}
+body.pvon #searchBox,body.pvon #layersToggle,body.pvon #layers,body.pvon #bottom,body.pvon #info,body.pvon #placePanel,body.pvon #sysNote,body.pvon #flyHud,body.pvon #flyTgt,body.pvon #events,body.pvon #people,body.pvon #galBar,body.pvon #pad,body.pvon #jumpBtn,body.pvon #cleanBtn,body.pvon #buildBar,body.pvon #buildHint{display:none!important}
+body.pvon #labels .lb:not(.pvl){visibility:hidden!important}
+@media (max-width:640px){
+  #pv .pvcard{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 70px);left:12px;right:12px;width:auto;max-height:40vh;padding:14px 16px}
+  #pv h2{font-size:24px}#pv .pvhint{display:none}
+  #pv .pvtop{left:12px;right:12px;transform:none;max-width:none}#pv .pvtabs button{padding:8px 10px;font-size:14px}
+}
 #fBoost{touch-action:none;user-select:none;-webkit-user-select:none}
 #flyTgt{position:fixed;left:0;top:0;pointer-events:none;z-index:2;color:#ffc874;font-size:22px;text-shadow:0 0 6px #000;margin:-14px 0 0 -14px;width:28px;height:28px;display:grid;place-items:center}
 #flyTgt.on{border:2px solid rgba(255,200,116,.85);border-radius:50%;width:34px;height:34px;margin:-17px 0 0 -17px}
@@ -294,6 +316,7 @@ body.lounge #labels .lb:not(.peer){visibility:hidden!important}
       <li><b>태양계 여행</b>: 행성을 눌러 날아가고 착륙해 보세요. 주황(북)·파랑(남) 선이 자전축이에요. “자전·공전 빨리 보기”로 실제 주기대로 도는 모습을 볼 수 있어요</li>
       <li><b>달·화성</b>: “기지 짓기”로 건물을 놓고 <kbd>Q</kbd>/<kbd>E</kbd>로 회전</li>
       <li><b>시간</b>: ◀◀ ▶▶로 빠르게 감기·되감기, 날짜를 직접 고를 수도 있어요 (1800~2100년)</li>
+      <li><b>행성 자세히</b>: 수성~해왕성을 고해상도 사진 지도로 크게 돌려 봐요. 실제 자전축 기울기·자전 방향, 지구와 크기 비교, 행성 사이 이동</li>
       <li><b>은하 여행</b>: 행성이 그리는 나선 → 이웃 별 → 우리은하 → 안드로메다까지, 휠로 줌아웃하면 다음 단계로 넘어가요</li>
       <li><b>혜성·왜소행성</b>: 핼리 혜성, 명왕성 등이 실제 궤도 위치에 보여요. 혜성은 태양 가까이 오면 꼬리가 자라요</li>
       <li><b>3인칭</b>: <kbd>V</kbd>로 내 우주인 보기 · 같은 페이지를 연 사람은 “함께 보기”에서 만나요</li>
@@ -2146,11 +2169,118 @@ var VISOR_MAT;function visorMat(){if(VISOR_MAT)return VISOR_MAT;
     sc.rotation.y=Math.PI; // scan faces +z; avatars face −z
     SUIT_SRC=sc;for(const [g,a] of (SUIT_WAIT||[]))attachSuit(g,a);SUIT_WAIT=[];},undefined,()=>{});})();
 
+/* ============================ PLANET CLOSE-UP (행성 자세히 보기) ============================ */
+// One planet at a time, large: real axial tilt (from the IAU pole), real spin direction, sped up so one turn takes ~24 s,
+// Saturn's ring, and an Earth (or Moon) at true relative size for comparison.
+const PV_KEYS=['mercury','venus','earth','mars','jupiter','saturn','uranus','neptune'];
+const PV_NOTE={
+ mercury:['표면이 달처럼 운석 구덩이로 덮여 있어요. 가장 큰 칼로리스 분지는 지름 1,550km예요.','대기가 거의 없어서 낮에는 427°C, 밤에는 -173°C까지 내려가요.','1년(88일)보다 하루(176일)가 더 길어요.'],
+ venus:['두꺼운 이산화탄소 대기와 황산 구름에 덮여 표면이 보이지 않아요. 사진 지도는 레이더로 본 표면이에요.','온실효과 때문에 수성보다 뜨거운 464°C예요. 납이 녹는 온도예요.','다른 행성과 반대로 거꾸로 자전해요. 그래서 해가 서쪽에서 떠요.'],
+ earth:['표면의 71%가 바다예요. 액체 물이 표면에 있는 유일한 행성이에요.','자전축이 23.4° 기울어 있어서 계절이 생겨요.','밤쪽에 보이는 불빛은 실제 도시 불빛 지도(NASA Black Marble)예요.'],
+ mars:['올림푸스 산은 높이 약 22km로 태양계에서 가장 높은 산이에요.','붉은색은 흙 속 산화철(녹) 때문이에요.','자전축 기울기(25.2°)와 하루 길이(24시간 37분)가 지구와 거의 같아요.'],
+ jupiter:['줄무늬는 서로 반대로 부는 바람 띠예요. 바람이 시속 500km를 넘어요.','남반구의 대적점은 지구보다 큰 폭풍으로, 300년 넘게 관측되고 있어요.','태양계에서 가장 빨리 자전해서 적도가 볼록해요 (하루 9시간 56분).'],
+ saturn:['고리는 대부분 얼음 조각이에요. 지름은 약 27만 km인데 두께는 보통 10m 정도예요.','밀도가 물보다 낮아서, 큰 욕조가 있다면 물에 뜰 거예요.','북극에는 육각형 모양의 구름 띠가 있어요.'],
+ uranus:['자전축이 97.8° 기울어서 거의 누운 채로 굴러가듯 공전해요.','청록색은 대기 속 메테인이 붉은빛을 흡수하기 때문이에요.','극지방은 42년 동안 낮, 42년 동안 밤이에요.'],
+ neptune:['태양계에서 바람이 가장 강해요. 시속 2,000km가 넘어요.','1846년 계산으로 위치를 먼저 예측한 뒤 망원경으로 찾았어요.','가장 큰 위성 트리톤은 행성 자전과 반대 방향으로 돌아요.']};
+const pv={on:false,k:'earth',theta:0.6,phi:0.18,dist:3.2,cmp:true,t0:0,spinMs:0};
+const pvScene=new THREE.Scene(),pvCam=new THREE.PerspectiveCamera(40,1,0.01,100);
+const pvGeo=new THREE.SphereGeometry(1,160,80);
+const pvMesh=new THREE.Mesh(pvGeo,sysBodies.earth.mesh.material);pvMesh.matrixAutoUpdate=false;pvScene.add(pvMesh);
+const pvRing=ringMesh();pvScene.add(pvRing);
+const pvCmp=new THREE.Mesh(pvGeo,sysBodies.earth.mesh.material);pvCmp.matrixAutoUpdate=false;pvScene.add(pvCmp);
+const pvAxis=new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0,1,0),new THREE.Vector3(0,1.45,0),new THREE.Vector3(0,-1,0),new THREE.Vector3(0,-1.45,0)]),new THREE.LineBasicMaterial({color:0xffc874,transparent:true,opacity:.7}));
+pvAxis.geometry.setAttribute('color',new THREE.Float32BufferAttribute([1,.75,.45,1,.75,.45,.45,.65,1,.45,.65,1],3));pvAxis.material.vertexColors=true;pvAxis.matrixAutoUpdate=false;pvScene.add(pvAxis);
+// high-resolution maps (Solar System Scope, CC BY 4.0), fetched only when a planet is opened here
+const PV_HD={mercury:'mercury.jpg',venus:'venus.jpg',earth:'earth_day.jpg',mars:'mars.jpg',jupiter:'jupiter.jpg',saturn:'saturn.jpg',uranus:'uranus.jpg',neptune:'neptune.jpg'};const pvHD={};
+function loadHD(k){if(pvHD[k])return;pvHD[k]='loading';loadTex('hd/'+PV_HD[k],t=>{pvHD[k]=t;if(!(k==='venus'&&pv.venusSurf))for(const m of bothMats(k))m.uniforms.map.value=t;},true);
+  if(k==='earth'){loadTex('hd/earth_night.jpg',t=>{for(const m of bothMats('earth'))m.uniforms.nightMap.value=t;});loadTex('hd/earth_clouds.jpg',t=>{for(const m of bothMats('earth'))m.uniforms.cloudMap.value=t;});}
+  if(k==='saturn')loadTex('hd/saturn_ring.png',t=>{for(const o of [skyBodies.saturn.ring,sysBodies.saturn.ring,pvRing]){o.material.uniforms.ringMap.value=t;o.material.uniforms.uHasMap.value=1;}});}
+let venusSurfTex=null;
+function setVenusSurface(on){pv.venusSurf=on;const ms=bothMats('venus');
+  if(on){if(!venusSurfTex){loadTex('hd/venus_surface.jpg',t=>{venusSurfTex=t;if(pv.venusSurf)for(const m of ms)m.uniforms.map.value=t;},true);}else for(const m of ms)m.uniforms.map.value=venusSurfTex;}
+  else{const t=pvHD.venus&&pvHD.venus!=='loading'?pvHD.venus:null;if(t)for(const m of ms)m.uniforms.map.value=t;else loadTex(TEXF.venus,t=>{for(const m of ms)m.uniforms.map.value=t;});}}
+// stars behind the planet (same catalogue, in the same frame as the solar-system view)
+const pvBg=new THREE.Scene();let pvStarsReady=false;
+function pvStars(){if(!pvStarsReady&&starPts&&mw){const g=new THREE.Group();g.matrixAutoUpdate=false;g.matrix.copy(sysFrame);g.add(new THREE.Points(starPts.geometry,starPts.material));const m2=new THREE.Mesh(mw.geometry,mw.material);g.add(m2);pvBg.add(g);pvStarsReady=true;}
+  starMat.uniforms.uFade.value=1;starMat.uniforms.uBoost.value=0.25;starMat.uniforms.uExt.value=0;mw.material.uniforms.uFade.value=0.8;}
+let pvWarp=0;
+function flyToPlanet(k){if(k===pv.k||pv.tr)return;const P0=positions(state.ms);const au=len(sub(P0[k],P0[pv.k]));pv.tr={t:0,to:k,d0:pv.dist,au};loadHD(k);
+  toast([el('b',{},`${BODIES[pv.k].ko} → ${BODIES[k].ko}`),el('span',{},` 지금 거리 ${fmtDist(au)} · 빛으로 ${au*499<120?Math.round(au*499)+'초':Math.round(au*499/60)+'분'}`)],2.6);}
+const pvUI=el('div',{id:'pv',hidden:''});document.body.appendChild(pvUI);
+const pvCmpLbl=mkLabel('body small pvl','');pvCmpLbl.style.display='none';pvCmpLbl._v=0;
+function openPlanet(k){if(state.fly&&state.fly.on)stopFly();pv.on=true;document.body.classList.add('pvon');pvUI.hidden=false;showPlanet(k||(PV_KEYS.includes(state.body)?state.body:'earth'));}
+function closePlanet(){pv.on=false;document.body.classList.remove('pvon');pvUI.hidden=true;pvCmpLbl.style.display='none';pvCmpLbl._v=0;$('#mPlanet').setAttribute('aria-pressed','false');}
+function showPlanet(k){if(pv.venusSurf&&k!=='venus')setVenusSurface(false);loadHD(k);pv.k=k;pv.spinMs=state.ms;pv.dist=k==='saturn'?4.6:3.2;$('#mPlanet').setAttribute('aria-pressed','true');
+  pvMesh.material=sysBodies[k].mesh.material;pvRing.visible=!!BODIES[k].ring;
+  if(pvRing.visible&&sysBodies.saturn.ring){const u=sysBodies.saturn.ring.material.uniforms;pvRing.material.uniforms.ringMap.value=u.ringMap.value;pvRing.material.uniforms.uHasMap.value=u.uHasMap.value;}
+  const ck=k==='earth'?'moon':'earth';pvCmp.material=sysBodies[ck].mesh.material;renderPV();}
+const fmtNum=n=>Math.round(n).toLocaleString('ko-KR');
+function renderPV(){const k=pv.k,b=BODIES[k];const si=spinInfo(k);const P0=positions(state.ms);
+  const tabs=el('div',{class:'pvtabs',role:'tablist'},...PV_KEYS.map(x=>el('button',{role:'tab','aria-selected':String(x===k),onclick:()=>flyToPlanet(x)},BODIES[x].ko)));
+  const rows=[['지름',`${fmtNum(b.R*2)} km (지구의 ${(b.R/6371).toFixed(b.R<6371?2:1)}배)`],['중력',`지구의 ${(b.g/9.81).toFixed(2)}배`],['자전축 기울기',`${si.tilt.toFixed(1)}°`],['한 바퀴 자전',si.per+(si.retro?' (거꾸로)':'')],
+    ...b.facts.filter(f=>!/^자전$|^하루/.test(f[0])),['지금 태양에서',fmtDist(len(P0[k]))],...(k!=='earth'?[['지금 지구에서',fmtDist(len(sub(P0[k],P0.earth)))]]:[])];
+  const card=el('div',{class:'pvcard glass'},
+    el('div',{class:'pvhead'},el('h2',{},b.ko),el('span',{class:'muted'},b.en)),
+    el('p',{class:'pvdesc'},b.desc),
+    el('ul',{class:'pvnote'},...PV_NOTE[k].map(t=>el('li',{},t))),
+    el('dl',{},...rows.flatMap(r=>[el('dt',{},r[0]),el('dd',{},r[1])])),
+    el('div',{class:'pvact'},
+      ...(k==='venus'?[el('label',{class:'chip'},el('input',{type:'checkbox',...(pv.venusSurf?{checked:''}:{}),onchange:e=>setVenusSurface(e.target.checked)}),' 구름 걷고 표면 보기 (레이더 지도)')]:[]),
+      el('label',{class:'chip'},el('input',{type:'checkbox',...(pv.cmp?{checked:''}:{}),onchange:e=>{pv.cmp=e.target.checked;}}),k==='earth'?' 달과 크기 비교':' 지구와 크기 비교'),
+      ...(b.sites&&k!=='earth'?[el('button',{class:'btn',onclick:()=>{const s=b.sites[0];closePlanet();startTravel(k,{lat:s[1],lon:s[2],site:s[0]});}},`${b.ko}에 서 보기`)]:[]),
+      el('button',{class:'btn',onclick:()=>{closePlanet();setMode('system');focusSys(k);}},'태양계에서 위치 보기')),
+    el('div',{class:'muted pvsrc'},k==='earth'?'표면 사진: NASA Blue Marble·Black Marble':'표면 사진: Solar System Scope (CC BY 4.0, NASA 자료 기반)'));
+  pvUI.replaceChildren(el('div',{class:'pvtop glass'},tabs,el('button',{class:'x',onclick:closePlanet,'aria-label':'행성 보기 닫기'},'×')),card,
+    el('div',{class:'pvhint muted'},'끌어서 돌리기 · 휠/두 손가락으로 확대 · ← → 다른 행성'));}
+function updatePV(dt){
+  if(pv.tr){const T=pv.tr;T.t=Math.min(1,T.t+dt/1.8);pvWarp=Math.sin(Math.PI*T.t);
+    if(T.t>=0.5&&!T.swapped){T.swapped=true;showPlanet(T.to);T.d0=pv.dist;}
+    const e=T.t<0.5?T.t*2:(1-T.t)*2;pv.distT=T.d0*(1+e*e*9);if(T.t>=1){pv.tr=null;pvWarp=0;pv.distT=null;}}
+  const k=pv.k,b=BODIES[k];const D=(pv.distT||pv.dist)*(innerWidth<=640?2:1);
+  // spin sped up so one rotation takes ~24 s (direction and axis are real)
+  const days=360/Math.abs(b.W[1]);pv.spinMs+=dt*1000*days*86400/24;
+  const f=bodyFrame(k,pv.spinMs);const base=new THREE.Matrix4().makeBasis(new THREE.Vector3(...f.X),new THREE.Vector3(...f.P),new THREE.Vector3(-f.Y[0],-f.Y[1],-f.Y[2]));
+  const rot=new THREE.Matrix4().multiplyMatrices(sysFrame,base);
+  pvMesh.matrix.copy(rot);pvMesh.matrixWorldNeedsUpdate=true;pvAxis.matrix.copy(rot);pvAxis.matrixWorldNeedsUpdate=true;
+  if(pvRing.visible){const rm=new THREE.Matrix4();ringMatrix(f,new THREE.Vector3(),1,rm);pvRing.matrix.multiplyMatrices(sysFrame,rm);pvRing.matrixWorldNeedsUpdate=true;}
+  // camera
+  const off=new THREE.Vector3(Math.cos(pv.phi)*Math.sin(pv.theta),Math.sin(pv.phi),Math.cos(pv.phi)*Math.cos(pv.theta)).multiplyScalar(D);
+  const narrow=innerWidth<=640;const tgt=new THREE.Vector3(0,narrow?-0.55:0,0);
+  pvCam.position.copy(off);pvCam.lookAt(0,0,0);
+  if(!narrow){const right=new THREE.Vector3().setFromMatrixColumn(pvCam.matrix,0);pvCam.position.addScaledVector(right,0.55*D/3.2);pvCam.lookAt(right.clone().multiplyScalar(0.55*D/3.2));}
+  else{const up=new THREE.Vector3().setFromMatrixColumn(pvCam.matrix,1);pvCam.position.addScaledVector(up,-0.16*D);pvCam.lookAt(up.clone().multiplyScalar(-0.16*D));}
+  pvCam.aspect=innerWidth/innerHeight;pvCam.fov=narrow?48:36;pvCam.updateProjectionMatrix();
+  // light from the upper left of the view, slightly in front, so features read well
+  const r=new THREE.Vector3().setFromMatrixColumn(pvCam.matrix,0),u=new THREE.Vector3().setFromMatrixColumn(pvCam.matrix,1),bk=new THREE.Vector3().setFromMatrixColumn(pvCam.matrix,2);
+  const L=bk.clone().multiplyScalar(0.55).addScaledVector(r,-0.75).addScaledVector(u,0.3).normalize();
+  for(const m of [pvMesh.material,pvCmp.material]){m.uniforms.uSunDir.value.copy(L);m.uniforms.uAmb.value=0.06;}
+  if(pvRing.visible)pvRing.material.uniforms.uSunDir.value.copy(L);
+  // size comparison body beside the planet, at true relative scale
+  const ck=k==='earth'?'moon':'earth';const s=BODIES[ck].R/b.R;pvCmp.visible=pv.cmp;
+  const side=r.clone().multiplyScalar(-(1+(pvRing.visible?1.35:0.25)+Math.max(s,0.02)*1.2)).addScaledVector(u,-0.2);
+  if(narrow)side.copy(r).multiplyScalar(-(1.0+Math.max(s,0.03))).addScaledVector(u,-(1.15+Math.max(s,0.03)));
+  pvCmp.matrix.makeScale(s,s,s).setPosition(side);pvCmp.matrixWorldNeedsUpdate=true;
+  if(place(pvCmpLbl,side.clone().addScaledVector(u,-(s+0.06)),pvCam,pv.cmp)){pvCmpLbl.textContent=`${BODIES[ck].ko} (같은 비율)`;pvCmpLbl.style.transform+=' translate(-50%,4px)';}
+  bgCam.fov=pvCam.fov;bgCam.quaternion.copy(pvCam.quaternion);bgCam.position.set(0,0,0);bgCam.updateProjectionMatrix();}
+// controls (capture phase so the regular views don't also react)
+{let d=null,pinch=0,d0=0;const pts=new Map();
+ canvas.addEventListener('pointerdown',e=>{if(!pv.on)return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pts.size===2){const [a,b]=[...pts.values()];pinch=Math.hypot(a.x-b.x,a.y-b.y);d0=pv.dist;}d={x:e.clientX,y:e.clientY};e.stopImmediatePropagation();},true);
+ canvas.addEventListener('pointermove',e=>{if(!pv.on)return;e.stopImmediatePropagation();if(!pts.has(e.pointerId))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+   if(pts.size===2&&pinch>0){const [a,b]=[...pts.values()];pv.dist=clamp(d0*pinch/Math.hypot(a.x-b.x,a.y-b.y),1.4,14);return;}
+   if(d){pv.theta-=(e.clientX-d.x)*0.006;pv.phi=clamp(pv.phi+(e.clientY-d.y)*0.005,-1.4,1.4);d={x:e.clientX,y:e.clientY};}},true);
+ const up=e=>{if(!pv.on)return;pts.delete(e.pointerId);if(pts.size<2)pinch=0;d=null;e.stopImmediatePropagation();};
+ canvas.addEventListener('pointerup',up,true);canvas.addEventListener('pointercancel',up,true);
+ canvas.addEventListener('wheel',e=>{if(!pv.on)return;e.preventDefault();e.stopImmediatePropagation();pv.dist=clamp(pv.dist*Math.exp(e.deltaY*0.0012),1.4,14);},{capture:true,passive:false});
+ addEventListener('keydown',e=>{if(!pv.on||e.target.closest('input'))return;const i=PV_KEYS.indexOf(pv.k);
+   if(e.key==='ArrowRight'){flyToPlanet(PV_KEYS[(i+1)%8]);e.stopImmediatePropagation();e.preventDefault();}else if(e.key==='ArrowLeft'){flyToPlanet(PV_KEYS[(i+7)%8]);e.stopImmediatePropagation();e.preventDefault();}else if(e.key==='Escape')closePlanet();},true);}
+{const b=el('button',{id:'mPlanet','aria-pressed':'false',onclick:()=>{if(pv.on)closePlanet();else openPlanet();}},'행성 자세히');$('#modes').appendChild(b);}
+for(const id of ['mGround','mSystem','mGalaxy'])$('#'+id).addEventListener('click',()=>{if(pv.on)closePlanet();},true);
+
 /* ============================ LABEL LAYOUT ============================ */
-const pv=new THREE.Vector3();
+const plv=new THREE.Vector3();
 function place(elm,v,cam,show){if(!show){if(elm._v!==0){elm.style.display='none';elm._v=0;}return false;}
-  pv.copy(v).project(cam);if(pv.z>1||pv.x<-1.1||pv.x>1.1||pv.y<-1.1||pv.y>1.1){if(elm._v!==0){elm.style.display='none';elm._v=0;}return false;}
-  if(elm._v!==1){elm.style.display='';elm._v=1;}const x=(pv.x+1)/2*innerWidth,y=(1-pv.y)/2*innerHeight;elm.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;return true;}
+  plv.copy(v).project(cam);if(plv.z>1||plv.x<-1.1||plv.x>1.1||plv.y<-1.1||plv.y>1.1){if(elm._v!==0){elm.style.display='none';elm._v=0;}return false;}
+  if(elm._v!==1){elm.style.display='';elm._v=1;}const x=(plv.x+1)/2*innerWidth,y=(1-plv.y)/2*innerHeight;elm.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;return true;}
 function layoutLabels(){
   layoutGalLabels();layoutSmallLabels();layoutExoSky();layoutSunMove();if(state.mode!=='ground')updateMeteors(0);
   const L=state.layers, g=state.mode==='ground', groundOn=L.ground;const gal=state.mode==='galaxy';
@@ -2212,11 +2342,12 @@ function frame(now){
   starMat.uniforms.uTime.value=bodyPtsMat.uniforms.uTime.value=now/1000;updateToast(dt);
   if(state.mode!=='ground')updateSmall(state.mode==='system'?'system':'none');
   updateSysTrails();
-  renderer.clear();renderer.render(bgScene,bgCam);renderer.clearDepth();
-  if(state.mode==='galaxy')renderer.render(galScene,galCam);
+  if(pv.on)updatePV(dt);
+  renderer.clear();if(pv.on){pvStars();renderer.render(pvBg,bgCam);renderer.clearDepth();renderer.render(pvScene,pvCam);}else{renderer.render(bgScene,bgCam);renderer.clearDepth();}
+  if(pv.on){}else if(state.mode==='galaxy')renderer.render(galScene,galCam);
   else if(lounge.on&&state.mode==='system'){renderer.render(lpScene,lpCam);renderer.clearDepth();renderer.render(laScene,laCam);}
   else renderer.render(state.mode==='ground'?groundScene:sysScene,state.mode==='ground'?gCam:sCam);
-  updateWarp(dt,state.mode==='galaxy'?galWarp:(state.travel?(state.sys.warp||0):(fly.on?fly.warp*0.8:0)),state.mode==='galaxy'?galCam.fov:sCam.fov);
+  updateWarp(dt,pv.on?pvWarp:state.mode==='galaxy'?galWarp:(state.travel?(state.sys.warp||0):(fly.on?fly.warp*0.8:0)),pv.on?pvCam.fov:state.mode==='galaxy'?galCam.fov:sCam.fov);
   if(warpLines.visible){renderer.clearDepth();renderer.render(fxScene,fxCam);}
   layoutLabels();
   hudT-=dt;if(hudT<=0){updateHUD();hudT=0.5;}
@@ -2228,10 +2359,11 @@ function frame(now){
   try{await loadSky();}catch(e){$('#loading').textContent='별 목록을 불러오지 못했어요. 새로고침해 주세요.';return;}
   P=positions(state.ms);updateOrbits(state.ms);updateSystem();
   $('#loading').hidden=true;updateBuildUI();layoutOverlays();
-  window.__byeolmaru={state,setPlace,setMode,select,focusSys,galView,galFly,startTravel,smallInfo,SMALL,toggleThird,smallSys,fly,startFly,stopFly,findEclipses,localView,lounge,startLounge,stopLounge};toggleThird(state.third);$('#viewBtn').hidden=state.mode!=='ground';
+  window.__byeolmaru={state,setPlace,setMode,select,focusSys,galView,galFly,startTravel,smallInfo,SMALL,toggleThird,smallSys,fly,startFly,stopFly,findEclipses,localView,lounge,startLounge,stopLounge,pv,openPlanet,flyToPlanet};toggleThird(state.third);$('#viewBtn').hidden=state.mode!=='ground';
   requestAnimationFrame(t=>{last=t;frame(t);});
 })();
 })();
 </script>
+
 
 </body></html>
