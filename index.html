@@ -1791,7 +1791,15 @@ function updateFly(dt){if(!fly.on)return;
   yaw+=fly.turn.x;pitch+=fly.turn.y;fly.turn.x*=Math.pow(0.02,dt);fly.turn.y*=Math.pow(0.02,dt);
   if(fly.alignTo){fly.q.slerp(fly.alignTo,Math.min(1,dt*3));if(fly.q.angleTo(fly.alignTo)<0.01)fly.alignTo=null;}
   const dq=new THREE.Quaternion().setFromEuler(new THREE.Euler(pitch*dt*1.4,yaw*dt*1.4,roll*dt*1.6,'YXZ'));fly.q.multiply(dq).normalize();
-  const fwd=new THREE.Vector3(0,0,-1).applyQuaternion(fly.q);const sp=flySpeed();fly.pos.addScaledVector(fwd,sp*dt);
+  const fwd=new THREE.Vector3(0,0,-1).applyQuaternion(fly.q);let sp=flySpeed();
+  // auto-braking: when heading for the chosen target, never go faster than covers the remaining gap in ~2.5 s
+  fly.braking=false;{const tp=targetPos(fly.target);if(tp){const to=tp.clone().sub(fly.pos);const dc=to.length();const gap=Math.max(0,dc-targetR(fly.target)*1.6);
+    // homing: once roughly pointed at the target and not steering by hand, the ship trims its course onto it
+    if(dc>1e-9&&fwd.dot(to)/dc>0.5&&!yaw&&!pitch&&!roll&&!fly.alignTo){const m=new THREE.Matrix4().lookAt(fly.pos,tp,new THREE.Vector3(0,1,0).applyQuaternion(fly.q));const qt=new THREE.Quaternion().setFromRotationMatrix(m);fly.q.slerp(qt,Math.min(1,dt*1.2));fwd.set(0,0,-1).applyQuaternion(fly.q);}
+    if(dc>1e-9&&fwd.dot(to)/dc>0.2){const cap=Math.max(gap/2.5,targetR(fly.target)*0.05);if(sp>cap){sp=cap;fly.braking=true;}}
+    if(dc<targetR(fly.target)*2.2&&fly.arrived!==fly.target){fly.arrived=fly.target;toast([el('b',{},`${targetName(fly.target)}에 도착했어요`),el('span',{},BODIES[fly.target]&&BODIES[fly.target].sites?' · 아래 착륙 버튼을 누르면 내려가요':' · 주위를 돌아보세요')],4);}
+    if(dc>targetR(fly.target)*4&&fly.arrived===fly.target)fly.arrived=null;}}
+  fly.pos.addScaledVector(fwd,sp*dt);
   // bodies: keep outside, offer landing
   fly.landNear=null;let minD=1e9,nearK=null;
   for(const k of ORDER){const p=sysBodies[k].pos;if(!p)continue;const r=sysRadius(k);const d=fly.pos.distanceTo(p);
@@ -1804,7 +1812,7 @@ function updateFly(dt){if(!fly.on)return;
   const cam=fly.camOff.clone().applyQuaternion(fly.q);sCam.position.copy(fly.pos).add(cam);const up=new THREE.Vector3(0,1,0).applyQuaternion(fly.q);sCam.up.copy(up);sCam.lookAt(fly.pos.clone().addScaledVector(fwd,0.6).addScaledVector(up,0.012));sCam.up.set(0,1,0);
   fly.warp=clamp((Math.log10(sp)+1)/2.5,0,1);sCam.fov=55+20*fly.warp;sCam.updateProjectionMatrix();bgCam.fov=sCam.fov;bgCam.quaternion.copy(sCam.quaternion);bgCam.position.set(0,0,0);bgCam.updateProjectionMatrix();
   // HUD numbers
-  const sEl=document.getElementById('fSpd');if(sEl)sEl.textContent=fmtSpeed(sp)+(fly.boost?' · 부스트':'');
+  const sEl=document.getElementById('fSpd');if(sEl)sEl.textContent=fmtSpeed(sp)+(fly.braking?' · 도착 전 자동 감속':fly.boost?' · 부스트':'');
   const tEl=document.getElementById('fTgt');const tp=targetPos(fly.target);
   if(tEl){if(tp){const d=Math.max(0,fly.pos.distanceTo(tp)-targetR(fly.target));const au=d/SYS_AU;const eta=d/sp;tEl.textContent=`${targetName(fly.target)}까지 ${au<0.1?Math.round(au*AU).toLocaleString('ko-KR')+' km':au.toFixed(2)+' AU'} · 이 속도로 ${eta<60?Math.round(eta)+'초':eta<3600?Math.round(eta/60)+'분':Math.round(eta/3600)+'시간'}`;}else tEl.textContent=nearK?`가장 가까운 천체: ${BODIES[nearK].ko}`:'';}
   // target marker / edge arrow
