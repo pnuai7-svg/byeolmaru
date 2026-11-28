@@ -182,6 +182,7 @@ body.lounge #labels .lb:not(.peer){visibility:hidden!important}
 #intro .tag{font-size:11px;color:var(--ink-dim);opacity:.7;margin-top:10px}
 @keyframes inFade{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){#intro{animation:none}}
+#placePanel .x{position:absolute;right:8px;top:6px;border:0;background:none;font-size:22px;line-height:1;color:var(--ink-dim);padding:4px 8px;border-radius:8px}#placePanel .x:hover{background:rgba(255,255,255,.08);color:var(--ink)}
 #fBoost{touch-action:none;user-select:none;-webkit-user-select:none}
 #flyTgt{position:fixed;left:0;top:0;pointer-events:none;z-index:2;color:#ffc874;font-size:22px;text-shadow:0 0 6px #000;margin:-14px 0 0 -14px;width:28px;height:28px;display:grid;place-items:center}
 #flyTgt.on{border:2px solid rgba(255,200,116,.85);border-radius:50%;width:34px;height:34px;margin:-17px 0 0 -17px}
@@ -244,6 +245,7 @@ body.lounge #labels .lb:not(.peer){visibility:hidden!important}
 <aside id="info" class="glass" hidden aria-live="polite"></aside>
 
 <div id="placePanel" class="glass" hidden>
+  <button class="x" id="placeClose" aria-label="장소 고르기 닫기">×</button>
   <h3>어디에 서 있을까요?</h3>
   <div class="bodies" id="bodyBtns"></div>
   <div class="sites" id="siteBtns"></div>
@@ -859,7 +861,7 @@ addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;keys[e.code]
   if(e.code==='Space'&&state.mode==='ground'){jump();e.preventDefault();}
   if(e.code==='KeyV'&&state.mode==='ground')toggleThird();
   if(state.build.on&&(e.code==='KeyQ'||e.code==='KeyE')){state.build.rot+=(e.code==='KeyQ'?1:-1)*Math.PI/12;}
-  if(e.code==='Escape'){if(state.build.on)toggleBuild(false);else closeInfo();}});
+  if(e.code==='Escape'){if(!placePanel.hidden)placePanel.hidden=true;else if(state.build.on)toggleBuild(false);else closeInfo();}});
 addEventListener('keyup',e=>{keys[e.code]=false;});
 function jump(){if(state.onGround){state.vy=3.2;state.onGround=false;}}
 let drag=null;const pointers=new Map();let pinch0=0,fov0=0,dist0=0;
@@ -2010,6 +2012,7 @@ addEventListener('keydown',e=>{if(e.key==='h'&&!e.target.closest('input,textarea
 // ground view starts at 10 minutes per second (user preference); "지금" still switches to real time
 function groundDefaultSpeed(){state.ms=state.ms||Date.now();setSpeed(600);state.live=false;}
 groundDefaultSpeed();
+$('#placeClose').addEventListener('click',()=>{placePanel.hidden=true;});
 
 /* ============================ SPACE WALK · 지구 궤도에서 둥둥 떠 있기 ============================ */
 // Everyone floats in the same low Earth orbit (420 km, 51.6° like the ISS), at the same orbital phase computed from the clock,
