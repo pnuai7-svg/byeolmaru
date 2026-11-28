@@ -2300,8 +2300,9 @@ const pvUI=el('div',{id:'pv',hidden:''});document.body.appendChild(pvUI);
 const pvCmpLbl=mkLabel('body small pvl','');pvCmpLbl.style.display='none';pvCmpLbl._v=0;
 function openPlanet(k){if(state.fly&&state.fly.on)stopFly();pv.on=true;document.body.classList.add('pvon');pvUI.hidden=false;showPlanet(k||(PV_KEYS.includes(state.body)?state.body:'earth'));}
 function closePlanet(){pv.on=false;document.body.classList.remove('pvon');pvUI.hidden=true;pvCmpLbl.style.display='none';pvCmpLbl._v=0;$('#mPlanet').setAttribute('aria-pressed','false');}
-function showPlanet(k){if(pv.venusSurf&&k!=='venus')setVenusSurface(false);loadHD(k);pv.k=k;pv.spinMs=state.ms;pv.dist=k==='saturn'?4.6:3.2;$('#mPlanet').setAttribute('aria-pressed','true');
+function showPlanet(k){if(pv.venusSurf&&k!=='venus')setVenusSurface(false);loadHD(k);pv.k=k;pv.spinMs=state.ms;pv.dist=k==='saturn'?5.4:4.0;$('#mPlanet').setAttribute('aria-pressed','true');
   pvMesh.material=sysBodies[k].mesh.material;pvRing.visible=!!BODIES[k].ring;
+  {const sd=pvSunDir(k,pv.spinMs);pv.theta=Math.atan2(sd.x,sd.z)-1.15;pv.phi=clamp(Math.asin(sd.y)+0.15,-1.2,1.2);}
   if(pvRing.visible&&sysBodies.saturn.ring){const u=sysBodies.saturn.ring.material.uniforms;pvRing.material.uniforms.ringMap.value=u.ringMap.value;pvRing.material.uniforms.uHasMap.value=u.uHasMap.value;}
   const ck=k==='earth'?'moon':'earth';pvCmp.material=sysBodies[ck].mesh.material;renderPV();}
 const fmtNum=n=>Math.round(n).toLocaleString('ko-KR');
@@ -2313,7 +2314,7 @@ function renderPV(){const k=pv.k,b=BODIES[k];const si=spinInfo(k);const P0=posit
     el('div',{class:'pvhead'},el('h2',{},b.ko),el('span',{class:'muted'},b.en)),
     el('p',{class:'pvdesc'},b.desc),
     el('ul',{class:'pvnote'},...PV_NOTE[k].map(t=>el('li',{},t))),
-    el('dl',{},...rows.flatMap(r=>[el('dt',{},r[0]),el('dd',{},r[1])])),
+    el('dl',{},...[...rows,['여기 시간 흐름',pvRateText(k)]].flatMap(r=>[el('dt',{},r[0]),el('dd',{},r[1])])),
     el('div',{class:'pvact'},
       ...(k==='venus'?[el('label',{class:'chip'},el('input',{type:'checkbox',...(pv.venusSurf?{checked:''}:{}),onchange:e=>setVenusSurface(e.target.checked)}),' 구름 걷고 표면 보기 (레이더 지도)')]:[]),
       el('label',{class:'chip'},el('input',{type:'checkbox',...(pv.cmp?{checked:''}:{}),onchange:e=>{pv.cmp=e.target.checked;}}),k==='earth'?' 달과 크기 비교':' 지구와 크기 비교'),
@@ -2322,13 +2323,18 @@ function renderPV(){const k=pv.k,b=BODIES[k];const si=spinInfo(k);const P0=posit
     el('div',{class:'muted pvsrc'},k==='earth'?'표면 사진: NASA Blue Marble·Black Marble':'표면 사진: Solar System Scope (CC BY 4.0, NASA 자료 기반)'));
   pvUI.replaceChildren(el('div',{class:'pvtop glass'},tabs,el('button',{class:'x',onclick:closePlanet,'aria-label':'행성 보기 닫기'},'×')),card,
     el('div',{class:'pvhint muted'},'끌어서 돌리기 · 휠/두 손가락으로 확대 · ← → 다른 행성'));}
+// real Sun direction at the viewer's clock, in the viewer's (ecliptic) frame
+function pvSunDir(k,ms){const P=positions(ms);const v=P[k];return new THREE.Vector3(-v[0],-v[1],-v[2]).normalize().applyMatrix4(sysFrame).normalize();}
+// one clock for the planet and its comparison body, so their spins keep the true ratio
+function pvRate(k){return k==='moon'?86400:k==='earth'?3600:(360/Math.abs(BODIES[k].W[1]))*86400/24;}
+function pvRateText(k){const r=pvRate(k);if(r===3600)return '1초에 1시간 (지구 한 바퀴 24초, 달은 약 11분)';if(r===86400)return '1초에 하루 (달 한 바퀴 27초, 지구는 1초에 한 바퀴)';const h=r/3600;return h<48?`1초에 ${h.toFixed(h<10?1:0)}시간`:`1초에 ${(h/24).toFixed(1)}일`;}
 function updatePV(dt){
   if(pv.tr){const T=pv.tr;T.t=Math.min(1,T.t+dt/1.8);pvWarp=Math.sin(Math.PI*T.t);
     if(T.t>=0.5&&!T.swapped){T.swapped=true;showPlanet(T.to);T.d0=pv.dist;}
     const e=T.t<0.5?T.t*2:(1-T.t)*2;pv.distT=T.d0*(1+e*e*9);if(T.t>=1){pv.tr=null;pvWarp=0;pv.distT=null;}}
-  const k=pv.k,b=BODIES[k];const D=(pv.distT||pv.dist)*(innerWidth<=640?2:1);
-  // spin sped up so one rotation takes ~24 s (direction and axis are real)
-  const days=360/Math.abs(b.W[1]);pv.spinMs+=dt*1000*days*86400/24;
+  const k=pv.k,b=BODIES[k];const D=(pv.distT||pv.dist)*(innerWidth<=640?1.6:1);
+  // time runs fast (see pvRate); spin direction, axis and the Sun's direction are real at that clock
+  pv.spinMs+=dt*1000*pvRate(k);
   const f=bodyFrame(k,pv.spinMs);const base=new THREE.Matrix4().makeBasis(new THREE.Vector3(...f.X),new THREE.Vector3(...f.P),new THREE.Vector3(-f.Y[0],-f.Y[1],-f.Y[2]));
   const rot=new THREE.Matrix4().multiplyMatrices(sysFrame,base);
   pvMesh.matrix.copy(rot);pvMesh.matrixWorldNeedsUpdate=true;pvAxis.matrix.copy(rot);pvAxis.matrixWorldNeedsUpdate=true;
@@ -2337,19 +2343,24 @@ function updatePV(dt){
   const off=new THREE.Vector3(Math.cos(pv.phi)*Math.sin(pv.theta),Math.sin(pv.phi),Math.cos(pv.phi)*Math.cos(pv.theta)).multiplyScalar(D);
   const narrow=innerWidth<=640;const tgt=new THREE.Vector3(0,narrow?-0.55:0,0);
   pvCam.position.copy(off);pvCam.lookAt(0,0,0);
-  if(!narrow){const right=new THREE.Vector3().setFromMatrixColumn(pvCam.matrix,0);pvCam.position.addScaledVector(right,0.55*D/3.2);pvCam.lookAt(right.clone().multiplyScalar(0.55*D/3.2));}
+  if(!narrow){const right=new THREE.Vector3().setFromMatrixColumn(pvCam.matrix,0);pvCam.position.addScaledVector(right,0.3*D/3.2);pvCam.lookAt(right.clone().multiplyScalar(0.3*D/3.2));}
   else{const up=new THREE.Vector3().setFromMatrixColumn(pvCam.matrix,1);pvCam.position.addScaledVector(up,-0.16*D);pvCam.lookAt(up.clone().multiplyScalar(-0.16*D));}
   pvCam.aspect=innerWidth/innerHeight;pvCam.fov=narrow?48:36;pvCam.updateProjectionMatrix();
-  // light from the upper left of the view, slightly in front, so features read well
-  const r=new THREE.Vector3().setFromMatrixColumn(pvCam.matrix,0),u=new THREE.Vector3().setFromMatrixColumn(pvCam.matrix,1),bk=new THREE.Vector3().setFromMatrixColumn(pvCam.matrix,2);
-  const L=bk.clone().multiplyScalar(0.55).addScaledVector(r,-0.75).addScaledVector(u,0.3).normalize();
+  // real sunlight: day and night sides (and Earth's city lights) match the clock
+  const r=new THREE.Vector3().setFromMatrixColumn(pvCam.matrix,0),u=new THREE.Vector3().setFromMatrixColumn(pvCam.matrix,1);
+  const L=pvSunDir(k,pv.spinMs);
   for(const m of [pvMesh.material,pvCmp.material]){m.uniforms.uSunDir.value.copy(L);m.uniforms.uAmb.value=0.06;}
   if(pvRing.visible)pvRing.material.uniforms.uSunDir.value.copy(L);
   // size comparison body beside the planet, at true relative scale
   const ck=k==='earth'?'moon':'earth';const s=BODIES[ck].R/b.R;pvCmp.visible=pv.cmp;
-  const side=r.clone().multiplyScalar(-(1+(pvRing.visible?1.35:0.25)+Math.max(s,0.02)*1.2)).addScaledVector(u,-0.2);
+  const side=r.clone().multiplyScalar(-(1+(pvRing.visible?1.0:0.3)+Math.max(s,0.02)*1.2)).addScaledVector(u,-0.45);
   if(narrow)side.copy(r).multiplyScalar(-(1.0+Math.max(s,0.03))).addScaledVector(u,-(1.15+Math.max(s,0.03)));
-  pvCmp.matrix.makeScale(s,s,s).setPosition(side);pvCmp.matrixWorldNeedsUpdate=true;
+  {const fc=bodyFrame(ck,pv.spinMs);const bc=new THREE.Matrix4().makeBasis(new THREE.Vector3(...fc.X),new THREE.Vector3(...fc.P),new THREE.Vector3(-fc.Y[0],-fc.Y[1],-fc.Y[2]));
+   const rc=new THREE.Matrix4().multiplyMatrices(sysFrame,bc);
+   if(ck==='moon'){// keep the Moon's real face toward Earth: turn its true orientation so the real Earth direction points at the Earth shown here
+     const P=positions(pv.spinMs);const dr=new THREE.Vector3(P.earth[0]-P.moon[0],P.earth[1]-P.moon[1],P.earth[2]-P.moon[2]).normalize().applyMatrix4(sysFrame).normalize();
+     const dv=side.clone().negate().normalize();rc.premultiply(new THREE.Matrix4().makeRotationFromQuaternion(new THREE.Quaternion().setFromUnitVectors(dr,dv)));}
+   pvCmp.matrix.copy(rc).scale(new THREE.Vector3(s,s,s)).setPosition(side);}pvCmp.matrixWorldNeedsUpdate=true;
   if(place(pvCmpLbl,side.clone().addScaledVector(u,-(s+0.06)),pvCam,pv.cmp)){pvCmpLbl.textContent=`${BODIES[ck].ko} (같은 비율)`;pvCmpLbl.style.transform+=' translate(-50%,4px)';}
   bgCam.fov=pvCam.fov;bgCam.quaternion.copy(pvCam.quaternion);bgCam.position.set(0,0,0);bgCam.updateProjectionMatrix();}
 // controls (capture phase so the regular views don't also react)
@@ -2449,7 +2460,7 @@ function frame(now){
   try{await loadSky();}catch(e){$('#loading').textContent='별 목록을 불러오지 못했어요. 새로고침해 주세요.';return;}
   P=positions(state.ms);updateOrbits(state.ms);updateSystem();
   $('#loading').hidden=true;updateBuildUI();layoutOverlays();
-  window.__byeolmaru={state,setPlace,setMode,select,focusSys,galView,galFly,startTravel,smallInfo,SMALL,toggleThird,smallSys,fly,startFly,stopFly,findEclipses,localView,lounge,startLounge,stopLounge,pv,openPlanet,flyToPlanet};toggleThird(state.third);$('#viewBtn').hidden=state.mode!=='ground';
+  window.__byeolmaru={positions,bodyFrame,state,setPlace,setMode,select,focusSys,galView,galFly,startTravel,smallInfo,SMALL,toggleThird,smallSys,fly,startFly,stopFly,findEclipses,localView,lounge,startLounge,stopLounge,pv,openPlanet,flyToPlanet};toggleThird(state.third);$('#viewBtn').hidden=state.mode!=='ground';
   requestAnimationFrame(t=>{last=t;frame(t);});
 })();
 })();
