@@ -205,6 +205,40 @@ body.pvon #labels .lb:not(.pvl){visibility:hidden!important}
   #pv h2{font-size:24px}#pv .pvhint{display:none}
   #pv .pvtop{left:12px;right:12px;transform:none;max-width:none}#pv .pvtabs button{padding:8px 10px;font-size:14px}
 }
+#tour{position:fixed;inset:0;pointer-events:none;z-index:3}#tour>*{pointer-events:auto}
+#tour h2{margin:2px 0 6px;font-family:var(--f-display);font-weight:400;font-size:28px}#tour h2 small{font-size:14px;color:var(--ink-dim);font-family:inherit}
+#tour .tkick{font-size:11px;letter-spacing:.14em;color:var(--accent)}
+#tour .tmenu{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);transform:translateX(-50%);width:min(640px,calc(100vw - 32px));padding:18px 20px;box-sizing:border-box}
+#tour .tmenu p{margin:0 0 12px;line-height:1.6}
+#tour .tgrand{display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;padding:12px 16px;margin-bottom:10px;border-radius:12px;border:1px solid rgba(255,200,116,.55);background:linear-gradient(90deg,rgba(255,200,116,.22),rgba(255,200,116,.06));color:var(--ink);text-align:left}
+#tour .tgrand b{font-size:17px;color:var(--accent)}#tour .tgrand small{color:var(--ink-dim)}
+#tour .tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+#tour .tdest{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink);text-align:left}
+#tour .tdest:hover,#tour .tgrand:hover{border-color:rgba(255,200,116,.7)}#tour .tdest small{color:var(--ink-dim);font-size:11.5px;font-variant-numeric:tabular-nums}
+#tour .thud{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);transform:translateX(-50%);width:min(620px,calc(100vw - 32px));padding:12px 16px;box-sizing:border-box}
+#tour .tstops{display:flex;justify-content:space-between;margin-bottom:8px;font-size:12px;color:var(--ink-dim)}#tour .tstops span{width:22px;height:22px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line)}
+#tour .tstops span.done{background:rgba(255,200,116,.18);color:var(--accent)}#tour .tstops span.on{background:var(--accent);color:#1a1206;font-weight:700}
+#tour .troute{display:flex;align-items:center;gap:10px;font-size:14px}#tour .tbar{position:relative;flex:1;height:3px;background:rgba(255,255,255,.14);border-radius:2px}
+#tour .tbar i{position:absolute;left:0;top:0;bottom:0;background:var(--accent);border-radius:2px}#tour .tbar em{position:absolute;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#fff;box-shadow:0 0 10px var(--accent)}
+#tour .tnums{display:flex;justify-content:space-between;gap:10px;margin:8px 0;font-size:13px;color:var(--ink-dim);font-variant-numeric:tabular-nums}#tour #tSpd{color:var(--accent);white-space:nowrap}
+#tour .tctl{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+#tour .tcard{position:fixed;right:max(16px,env(safe-area-inset-right,0px));top:84px;width:min(380px,calc(100vw - 32px));max-height:calc(100vh - 110px);overflow:auto;padding:18px 20px;box-sizing:border-box}
+#tour .tcard p{line-height:1.65;margin:4px 0}#tour .tcard ul{padding-left:18px;line-height:1.6;font-size:14px}
+#tour dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:10px 0;font-size:13.5px}#tour dt{color:var(--ink-dim)}#tour dd{margin:0;text-align:right}
+#tour .tact{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}#tour .tnext{margin:6px 0;font-size:13px}
+#tourCap{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 96px);transform:translateX(-50%);max-width:min(560px,calc(100vw - 32px));padding:10px 16px;z-index:4;text-align:center;line-height:1.55;box-sizing:border-box}
+#tourCap b{color:var(--accent);margin-right:2px}#tourCap.pop{animation:tcap .5s ease}@keyframes tcap{from{opacity:0;transform:translate(-50%,-8px)}to{opacity:1;transform:translate(-50%,0)}}
+body.touron #searchBox,body.touron #layersToggle,body.touron #layers,body.touron #bottom,body.touron #info,body.touron #placePanel,body.touron #sysNote,body.touron #flyHud,body.touron #flyTgt,body.touron #events,body.touron #people,body.touron #galBar,body.touron #pad,body.touron #jumpBtn,body.touron #cleanBtn,body.touron #buildBar,body.touron #buildHint,body.touron #toast{display:none!important}
+body.touron #labels .lb.small{visibility:hidden!important}
+#modes{overflow-x:auto;scrollbar-width:none}#modes::-webkit-scrollbar{display:none}#modes button{white-space:nowrap}
+@media (max-width:640px){
+  #modes button{flex:0 0 auto}
+  #tour .tmenu{left:12px;right:12px;transform:none;width:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);padding:14px 14px;max-height:58vh;overflow:auto}
+  #tour h2{font-size:22px}#tour .tgrid{grid-template-columns:repeat(3,1fr);gap:6px}#tour .tdest{padding:7px 9px}
+  #tour .thud{left:12px;right:12px;transform:none;width:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);padding:10px 12px}
+  #tour .tcard{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);left:12px;right:12px;width:auto;max-height:46vh;padding:14px 16px}
+  #tourCap{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 190px);font-size:13px}
+}
 #fBoost{touch-action:none;user-select:none;-webkit-user-select:none}
 #flyTgt{position:fixed;left:0;top:0;pointer-events:none;z-index:2;color:#ffc874;font-size:22px;text-shadow:0 0 6px #000;margin:-14px 0 0 -14px;width:28px;height:28px;display:grid;place-items:center}
 #flyTgt.on{border:2px solid rgba(255,200,116,.85);border-radius:50%;width:34px;height:34px;margin:-17px 0 0 -17px}
@@ -240,8 +274,8 @@ body.pvon #labels .lb:not(.pvl){visibility:hidden!important}
     <div class="meta" id="locMeta">—</div>
   </div>
   <div id="modes" class="glass" role="group" aria-label="보기 방식">
-    <button id="mGround" aria-pressed="true">땅에서 하늘 보기</button>
-    <button id="mSystem" aria-pressed="false">태양계 여행</button>
+    <button id="mGround" aria-pressed="true">땅에서 별 보기</button>
+    <button id="mSystem" aria-pressed="false">태양계 지도</button>
     <button id="mGalaxy" aria-pressed="false">은하 여행</button>
   </div>
   <div id="spacer"></div>
@@ -316,6 +350,7 @@ body.pvon #labels .lb:not(.pvl){visibility:hidden!important}
       <li><b>태양계 여행</b>: 행성을 눌러 날아가고 착륙해 보세요. 주황(북)·파랑(남) 선이 자전축이에요. “자전·공전 빨리 보기”로 실제 주기대로 도는 모습을 볼 수 있어요</li>
       <li><b>달·화성</b>: “기지 짓기”로 건물을 놓고 <kbd>Q</kbd>/<kbd>E</kbd>로 회전</li>
       <li><b>시간</b>: ◀◀ ▶▶로 빠르게 감기·되감기, 날짜를 직접 고를 수도 있어요 (1800~2100년)</li>
+      <li><b>행성 여행</b>: 첫 화면. 오늘 실제 위치와 거리로 우주선을 타고 달, 행성, 명왕성까지 날아가요. 태양계 일주도 있어요. 스페이스로 멈춤</li>
       <li><b>행성 자세히</b>: 수성~해왕성을 고해상도 사진 지도로 크게 돌려 봐요. 실제 자전축 기울기·자전 방향, 지구와 크기 비교, 행성 사이 이동</li>
       <li><b>은하 여행</b>: 행성이 그리는 나선 → 이웃 별 → 우리은하 → 안드로메다까지, 휠로 줌아웃하면 다음 단계로 넘어가요</li>
       <li><b>혜성·왜소행성</b>: 핼리 혜성, 명왕성 등이 실제 궤도 위치에 보여요. 혜성은 태양 가까이 오면 꼬리가 자라요</li>
@@ -1089,7 +1124,7 @@ $('#goPlace').addEventListener('click',()=>{const la=clamp(parseFloat($('#lat').
   else{setPlace(pickBody,la,lo,match?match[0]:`${la.toFixed(1)}°, ${lo.toFixed(1)}°`);setMode('ground');}});
 function setPlace(body,lat,lon,site){const changed=body!==state.body||!groundMesh;state.body=body;state.lat=lat;state.lon=lon;state.site=site;lsSet('bm.place',{body,lat,lon,site});
   if(changed){buildGround(body);loadBase(body);}state.pos.set(0,0,0);updateBuildUI();}
-function setMode(m){try{if(m!=='system'&&lounge.on)stopLounge();}catch(e){}const prev=state.mode;if(m==='ground'&&prev!=='ground'&&typeof groundDefaultSpeed==='function')groundDefaultSpeed();if(m!=='system'&&state.fly&&state.fly.on)stopFly();state.mode=m;$('#mGround').setAttribute('aria-pressed',String(m==='ground'));$('#mSystem').setAttribute('aria-pressed',String(m==='system'));$('#mGalaxy').setAttribute('aria-pressed',String(m==='galaxy'));
+function setMode(m){try{if(m!=='system'&&tour.active)endTour();}catch(e){}try{if(m!=='system'&&lounge.on)stopLounge();}catch(e){}const prev=state.mode;if(m==='ground'&&prev!=='ground'&&typeof groundDefaultSpeed==='function')groundDefaultSpeed();if(m!=='system'&&state.fly&&state.fly.on)stopFly();state.mode=m;$('#mGround').setAttribute('aria-pressed',String(m==='ground'));$('#mSystem').setAttribute('aria-pressed',String(m==='system'));$('#mGalaxy').setAttribute('aria-pressed',String(m==='galaxy'));
   galBar.hidden=m!=='galaxy';$('#viewBtn').hidden=m!=='ground';$('#flyBtn').hidden=m==='galaxy';if(m==='galaxy'){bodyPts.visible=false;toggleBuild(false);galView(state.gal.view,prev==='galaxy');updateBuildUI();renderInfo();layoutOverlays();return;}if(prev==='galaxy')warpKick=0;
   for(const k of ORDER){sysBodies[k].mesh.visible=true;}
   if(m==='system'){bodyPts.visible=false;toggleBuild(false);if(!state.travel)focusSys(state.body,true);} else {bodyPts.visible=true;}
@@ -2377,6 +2412,148 @@ function updatePV(dt){
 {const b=el('button',{id:'mPlanet','aria-pressed':'false',onclick:()=>{if(pv.on)closePlanet();else openPlanet();}},'행성 자세히');$('#modes').appendChild(b);}
 for(const id of ['mGround','mSystem','mGalaxy'])$('#'+id).addEventListener('click',()=>{if(pv.on)closePlanet();},true);
 
+/* ============================ PLANET TOUR (main experience) ============================ */
+// A guided flight between real bodies at today's real positions. The ship leaves the planet, cruises
+// (orbit crossings and the asteroid belt are announced as you pass them), slows down and circles the destination.
+const TOUR_GRAND=['mercury','venus','mars','jupiter','saturn','uranus','neptune'];
+const TOUR_DESTS=['moon','mercury','venus','mars','jupiter','saturn','uranus','neptune','pluto','earth'];
+const REAL_TRIP={moon:'아폴로 11호는 약 3일(76시간)',mercury:'메신저호는 6년 7개월 (태양 쪽으로 떨어지며 속도를 줄이느라 오래 걸렸어요)',venus:'비너스 익스프레스호는 약 5개월',
+  mars:'퍼서비어런스호는 약 7개월',jupiter:'주노호는 약 5년',saturn:'카시니호는 약 6년 9개월',uranus:'보이저 2호는 약 8년 5개월',neptune:'보이저 2호는 약 12년',pluto:'뉴호라이즌스호는 약 9년 5개월',earth:'아폴로 우주선은 달에서 약 3일'};
+const tour={active:false,phase:'menu',from:'earth',queue:[],grand:false,leg:null,warp:0,saved:null,paused:false,orbit:{a:0,t:0},cam:{p:new THREE.Vector3(),q:new THREE.Quaternion(),init:false},lastR:0,inBelt:false,menuA:0};
+// asteroid belt (2.1–3.3 AU, real-ish spread), shown during the tour
+const tourBelt=(()=>{const n=9000,pos=new Float32Array(n*3);let s=11;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+  for(let i=0;i<n;i++){const a=(2.1+Math.pow(r(),0.9)*1.2)*SYS_AU,th=r()*Math.PI*2,h=(r()+r()+r()-1.5)*0.12*a;pos[i*3]=a*Math.cos(th);pos[i*3+1]=h;pos[i*3+2]=a*Math.sin(th);}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  const p=new THREE.Points(g,new THREE.PointsMaterial({color:0xc2ae90,size:1.4,sizeAttenuation:false,transparent:true,opacity:.7,depthWrite:false}));p.visible=false;p.frustumCulled=false;sysScene.add(p);return p;})();
+function tPos(k){return k==='pluto'?bodyCenter('pluto'):sysBodies[k].pos;}
+function tR(k){return sysRadius(k);}
+function tKo(k){return BODIES[k].ko;}
+function realKm(a,b){const P=positions(state.ms);const pa=P[a],pb=P[b];return Math.max(0,Math.hypot(pa[0]-pb[0],pa[1]-pb[1],pa[2]-pb[2])*AU-BODIES[a].R-BODIES[b].R);}
+const fmtKm=km=>fmtDist(km/AU);
+function fmtLight(km){const s=km/299792.458;if(s<60)return `${s.toFixed(1)}초`;if(s<3600)return `${Math.floor(s/60)}분 ${Math.round(s%60)}초`;return `${Math.floor(s/3600)}시간 ${Math.round(s%3600/60)}분`;}
+function fmtV(kms){const c=kms/299792.458;if(c>=1)return `빛의 ${c<10?c.toFixed(1):Math.round(c).toLocaleString('ko-KR')}배`;if(kms>=1e4)return `초속 ${Math.round(kms/1e4).toLocaleString('ko-KR')}만 km`;return `초속 ${Math.round(kms).toLocaleString('ko-KR')} km`;}
+// UI
+const tourUI=el('div',{id:'tour',hidden:''});document.body.appendChild(tourUI);
+const tourCap=el('div',{id:'tourCap',class:'glass',hidden:''});document.body.appendChild(tourCap);let capT=0;
+function caption(title,sub,sec){tourCap.replaceChildren(el('b',{},title),sub?el('span',{},sub):'');tourCap.hidden=false;tourCap.classList.remove('pop');void tourCap.offsetWidth;tourCap.classList.add('pop');capT=sec||5;}
+function tourBtn(label,fn,cls){return el('button',{class:'btn'+(cls?' '+cls:''),onclick:fn},label);}
+function renderMenu(){const f=tour.from;const dests=TOUR_DESTS.filter(k=>k!==f&&(k!=='moon'||f==='earth')&&!(f==='moon'&&k!=='earth'));
+  const grid=el('div',{class:'tgrid'},...dests.map(k=>el('button',{class:'tdest',onclick:()=>startTrip([k],false)},el('b',{},tKo(k)),el('small',{},fmtKm(realKm(f,k))))));
+  const kids=[el('div',{class:'tkick'},'별마루 · 행성 여행'),el('h2',{},`${tKo(f)}에서 출발`),
+    el('p',{class:'muted'},'오늘 실제 위치와 실제 거리 그대로 우주선을 타고 날아가요. 창밖의 별과 별자리 방향도 진짜예요.')];
+  if(f==='earth')kids.push(el('button',{class:'tgrand',onclick:()=>startTrip(TOUR_GRAND.slice(),true)},el('b',{},'🚀 태양계 일주'),el('small',{},'수성 · 금성 · 지구 · 화성 · 목성 · 토성 · 천왕성 · 해왕성')));
+  kids.push(grid);
+  tourUI.replaceChildren(el('div',{class:'tmenu glass'},...kids));}
+function renderHud(){const L=tour.leg;if(!L)return;
+  const stops=tour.grand?el('div',{class:'tstops'},...['earth',...TOUR_GRAND].map(k=>el('span',{class:k===L.b?'on':(tour.done&&tour.done.includes(k))?'done':''},tKo(k)[0]))):'';
+  tourUI.replaceChildren(el('div',{class:'thud glass'},stops,
+    el('div',{class:'troute'},el('b',{},tKo(L.a)),el('div',{class:'tbar'},el('i',{id:'tBarI'}),el('em',{id:'tBarS'})),el('b',{},tKo(L.b))),
+    el('div',{class:'tnums'},el('span',{id:'tLeft'},''),el('span',{id:'tSpd'},'')),
+    el('div',{class:'tctl'},tourBtn(tour.paused?'▶ 계속':'⏸ 멈춤',()=>{tour.paused=!tour.paused;renderHud();}),tourBtn('⏭ 바로 도착',()=>{if(tour.leg)tour.leg.t=Math.max(tour.leg.t,tour.leg.T*0.9);}),tourBtn('여행 끝내기',()=>openMenuAt(tour.leg?tour.leg.a:tour.from)))));}
+function renderArrive(k,next){const b=BODIES[k];const notes=(typeof PV_NOTE!=='undefined'&&PV_NOTE[k])||[];const fromE=k==='earth'?null:realKm('earth',k);
+  const P=positions(state.ms);const sunKm=Math.hypot(...P[k])*AU;const sunLight=k==='moon'||k==='earth'?null:Math.pow(AU/sunKm,2);
+  const rows=[];if(fromE!=null)rows.push(['지금 지구에서',fmtKm(fromE)],['빛으로',fmtLight(fromE)]);
+  if(sunLight)rows.push(['햇빛 세기',sunLight>1?`지구의 ${sunLight.toFixed(1)}배`:`지구의 ${sunLight<0.01?'1/'+Math.round(1/sunLight).toLocaleString('ko-KR'):Math.round(sunLight*100)+'%'}`]);
+  if(REAL_TRIP[k]&&k!=='earth')rows.push(['실제 탐사선',REAL_TRIP[k]]);
+  const acts=[];if(landKey(k))acts.push(tourBtn(`${b.ko}에 착륙`,()=>tourLand(k),'primary'));
+  if(next)acts.push(tourBtn(`다음: ${tKo(next)}로 바로 출발`,()=>{tour.orbit.t=99;}));
+  else acts.push(tourBtn('다른 곳으로 떠나기',()=>openMenuAt(k)));
+  if(PV_KEYS.includes(k))acts.push(tourBtn('행성 자세히 보기',()=>{endTour();openPlanet(k);}));
+  tourUI.replaceChildren(el('div',{class:'tcard glass'},el('div',{class:'tkick'},'도착'),el('h2',{},b.ko,el('small',{},' '+b.en)),el('p',{},b.desc),
+    notes.length?el('ul',{},...notes.slice(0,2).map(n=>el('li',{},n))):'',
+    el('dl',{},...rows.flatMap(r=>[el('dt',{},r[0]),el('dd',{},r[1])])),
+    next?el('div',{class:'muted tnext',id:'tNext'},''):'',el('div',{class:'tact'},...acts)));}
+// flow
+function openTour(from){if(fly.on)stopFly();if(pv.on)closePlanet();try{if(lounge.on)stopLounge();}catch(e){}closeInfo();
+  if(!tour.active){tour.saved={...state.layers};state.layers.lines=false;state.layers.conNames=false;state.layers.starNames=false;state.layers.grid=false;}
+  tour.opening=true;setMode('system');tour.opening=false;tour.active=true;document.body.classList.add('touron');
+  setSpeed(1);state.live=true;state.ms=Date.now();
+  ['mGround','mSystem','mGalaxy','mPlanet'].forEach(id=>{const b=$('#'+id);if(b)b.setAttribute('aria-pressed','false');});$('#mTour').setAttribute('aria-pressed','true');
+  openMenuAt(from||(sysBodies[state.body]?state.body:'earth'));}
+function tourOrbitFade(on){for(const k in orbitLines){const m=orbitLines[k].material;if(m.userData.op==null)m.userData.op=m.opacity;m.opacity=on?m.userData.op*0.35:m.userData.op;}}
+function openMenuAt(k){tourOrbitFade(true);tour.from=k;tour.phase='menu';tour.leg=null;tour.queue=[];tour.grand=false;tour.paused=false;tour.warp=0;ship.visible=true;tourBelt.visible=true;tourUI.hidden=false;renderMenu();}
+function endTour(){if(!tour.active)return;tour.active=false;tour.leg=null;tour.warp=0;tourOrbitFade(false);document.body.classList.remove('touron');tourUI.hidden=true;tourCap.hidden=true;tourBelt.visible=false;if(!fly.on)ship.visible=false;
+  if(tour.saved){Object.assign(state.layers,tour.saved);tour.saved=null;}$('#mTour').setAttribute('aria-pressed','false');
+  state.sys.target.copy(ship.position);state.sys.dist=1.2;state.sys.focus='__free';}
+function startTrip(list,grand){tour.queue=list.slice();tour.grand=grand;tour.done=[];nextLeg(tour.from);}
+function nextLeg(a){const b=tour.queue.shift();if(!b){openMenuAt(a);return;}
+  const g0=legGeom(a,b);const T=8+3.2*Math.log10(Math.max(2,g0.dist/g0.rA));
+  tour.leg={a,b,T,t:0,s:0,km:realKm(a,b)};tour.phase='leg';tour.lastR=ship.position.length()/SYS_AU;tour.inBelt=tour.lastR>2.1&&tour.lastR<3.3;
+  renderHud();const km=tour.leg.km;caption(`${tKo(a)} → ${tKo(b)} 출발!`,` 지금 실제 거리 ${fmtKm(km)} · 빛으로 ${fmtLight(km)}`,5);}
+function tourLand(k){fly.pos.copy(ship.position);const o=touchdown(k);endTour();ship.visible=false;startTravelLanding(k,o);}
+// geometry: a curved path that lifts above the planets' plane, starting just off planet A and ending beside planet B
+function legGeom(a,b){const A=tPos(a),B=tPos(b);const rA=tR(a),rB=tR(b)*(BODIES[b].ring?1.9:1);
+  const d=B.clone().sub(A);const dist=Math.max(1e-6,d.length());const dir=d.clone().divideScalar(dist);const up=new THREE.Vector3(0,1,0);
+  let side=new THREE.Vector3().crossVectors(dir,up);if(side.lengthSq()<1e-6)side.set(1,0,0);side.normalize();
+  const p0=A.clone().addScaledVector(dir,rA*1.45).addScaledVector(up,rA*0.35);
+  const p3=B.clone().addScaledVector(dir,-rB*3.1).addScaledVector(up,rB*0.7).addScaledVector(side,rB*1.1);
+  const lift=dist*0.14;const p1=p0.clone().addScaledVector(dir,dist*0.3).addScaledVector(up,lift);const p2=p3.clone().addScaledVector(dir,-dist*0.3).addScaledVector(up,lift);
+  return {A,B,rA,rB,p0,p1,p2,p3,dist,dir,side,up};}
+function bez(g,t,out){const u=1-t;return out.set(0,0,0).addScaledVector(g.p0,u*u*u).addScaledVector(g.p1,3*u*u*t).addScaledVector(g.p2,3*u*t*t).addScaledVector(g.p3,t*t*t);}
+function bezD(g,t,out){const u=1-t;return out.set(0,0,0).addScaledVector(g.p1.clone().sub(g.p0),3*u*u).addScaledVector(g.p2.clone().sub(g.p1),6*u*t).addScaledVector(g.p3.clone().sub(g.p2),3*t*t).normalize();}
+// path fraction over time: exponential away from A, exponential into B, so both ends feel the planet's scale
+function legS(g,u){const k1=Math.log(Math.max(2.2,g.dist/(g.rA*0.5))),k2=Math.log(Math.max(2.2,g.dist/(g.rB*0.5)));
+  if(u<0.5)return 0.5*(Math.exp(k1*2*u)-1)/(Math.exp(k1)-1);return 1-0.5*(Math.exp(k2*2*(1-u))-1)/(Math.exp(k2)-1);}
+const sm=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t);};
+const _v1=new THREE.Vector3(),_v2=new THREE.Vector3(),_m=new THREE.Matrix4();
+function setCam(pos,look,fov,dt,snap){const q=new THREE.Quaternion().setFromRotationMatrix(_m.lookAt(pos,look,new THREE.Vector3(0,1,0)));
+  if(!tour.cam.init||snap){tour.cam.p.copy(pos);tour.cam.q.copy(q);tour.cam.init=true;}else{const k=1-Math.exp(-dt*6);tour.cam.p.lerp(pos,k);tour.cam.q.slerp(q,k);}
+  sCam.position.copy(tour.cam.p);sCam.quaternion.copy(tour.cam.q);sCam.fov=fov;sCam.updateProjectionMatrix();bgCam.fov=fov;bgCam.quaternion.copy(sCam.quaternion);bgCam.position.set(0,0,0);bgCam.updateProjectionMatrix();}
+function shipAt(pos,fwd,thr,dt){ship.visible=true;ship.position.copy(pos);ship.quaternion.setFromRotationMatrix(_m.lookAt(pos,pos.clone().add(fwd),new THREE.Vector3(0,1,0)));ship.userData.setThrust(thr,thr>0.8,performance.now()/1000);}
+function updateTour(dt){const now=performance.now()/1000;const narrow=innerWidth<=640;
+  if(capT>0){capT-=dt;if(capT<=0)tourCap.hidden=true;}
+  if(tour.phase==='menu'){// parked beside the start planet, slow orbit
+    // ship parked on the day side; the camera looks past it at the lit planet
+    const A=tPos(tour.from),r=tR(tour.from)*(BODIES[tour.from].ring?1.9:1);tour.menuA+=dt*0.035;
+    const th=Math.atan2(-A.z,-A.x)+0.75+0.35*Math.sin(tour.menuA);const U=new THREE.Vector3(0,1,0);
+    const rad=new THREE.Vector3(Math.cos(th),0,Math.sin(th));const tang=new THREE.Vector3(-Math.sin(th),0,Math.cos(th));
+    const sp=A.clone().addScaledVector(rad,r*1.55).addScaledVector(U,r*0.25);shipAt(sp,tang,0.15,dt);
+    const cp=A.clone().addScaledVector(new THREE.Vector3(Math.cos(th+0.32),0,Math.sin(th+0.32)),r*(narrow?4.6:3.6)).addScaledVector(U,r*0.75);
+    setCam(cp,A.clone().addScaledVector(U,-r*(narrow?1.15:0.75)).lerp(sp,0.2),narrow?56:48,dt);tour.warp=0;return;}
+  if(tour.phase==='leg'){const L=tour.leg;if(!tour.paused)L.t=Math.min(L.T,L.t+dt);const u=L.t/L.T;const g=legGeom(L.a,L.b);
+    const s=legS(g,u);const ds=Math.max(0,s-L.s);L.s=s;const pos=bez(g,Math.min(s,1),_v1.clone());const fwd=bezD(g,Math.min(Math.max(s,0.001),0.999),_v2.clone());
+    const warpMax=clamp(Math.log10(g.dist/g.rA)/3.2,0.15,1);tour.warp=warpMax*sm(0.12,0.3,u)*(1-sm(0.72,0.9,u));
+    shipAt(pos,fwd,0.35+0.65*tour.warp+0.25*(1-sm(0,0.12,u)),dt);
+    // shots: leaving (camera stays by planet A) → looking back from ahead of the ship → chase, swinging to the side → approach facing B
+    const up=g.up,side=new THREE.Vector3().crossVectors(fwd,up).normalize();
+    const camDep=g.A.clone().addScaledVector(g.side,g.rA*1.9).addScaledVector(up,g.rA*0.55).addScaledVector(g.dir,-g.rA*0.25);
+    const lookDep=pos.clone().sub(camDep).normalize();
+    const camRear=pos.clone().addScaledVector(fwd,0.12).addScaledVector(up,0.03).addScaledVector(side,0.035);const lookRear=pos.clone().addScaledVector(fwd,-0.4).sub(camRear).normalize();
+    const sw=0.85*Math.sin(Math.PI*sm(0.3,0.7,u))*(Math.sin(now*0.2)>0?1:-1);
+    const camChase=pos.clone().addScaledVector(fwd,-0.1*Math.cos(sw)).addScaledVector(side,0.1*Math.sin(sw)).addScaledVector(up,0.028);const lookChase=pos.clone().addScaledVector(fwd,0.1).sub(camChase).normalize();
+    const camApp=pos.clone().addScaledVector(fwd,-0.1).addScaledVector(up,0.03).addScaledVector(side,-0.02);const lookApp=fwd.clone().lerp(g.B.clone().sub(camApp).normalize(),sm(0.74,0.9,u)).normalize();
+    const w0=1-sm(0.1,0.16,u),w1=sm(0.1,0.16,u)*(1-sm(0.27,0.33,u)),w2=sm(0.27,0.33,u)*(1-sm(0.66,0.74,u)),w3=sm(0.66,0.74,u);
+    const cp=new THREE.Vector3().addScaledVector(camDep,w0).addScaledVector(camRear,w1).addScaledVector(camChase,w2).addScaledVector(camApp,w3);
+    const ld=new THREE.Vector3().addScaledVector(lookDep,w0).addScaledVector(lookRear,w1).addScaledVector(lookChase,w2).addScaledVector(lookApp,w3).normalize();
+    // camera blends are already smooth; follow tightly so the ship stays put on screen at high speed
+    tour.cam.init=false;setCam(cp,cp.clone().add(ld),(narrow?62:52)+22*tour.warp,dt,true);
+    // numbers
+    const left=(1-s)*L.km,v=ds*L.km/Math.max(dt,1e-3);
+    const bi=document.getElementById('tBarI');if(bi){bi.style.width=(u*100).toFixed(1)+'%';document.getElementById('tBarS').style.left=(u*100).toFixed(1)+'%';
+      document.getElementById('tLeft').textContent=`남은 거리 ${fmtKm(left)} · 빛으로 ${fmtLight(left)}`;document.getElementById('tSpd').textContent=tour.paused?'멈춤':fmtV(v);}
+    // passing events
+    const r=pos.length()/SYS_AU;
+    for(const k of PLANETS){if(k===L.a||k===L.b)continue;const a=EL[k==='earth'?'emb':k][0];if((tour.lastR-a)*(r-a)<0)caption(`${tKo(k)} 궤도를 지나요`,` 태양에서 ${fmtKm(a*AU)} · 빛으로 ${fmtLight(a*AU)}`,4.5);}
+    const inB=r>2.1&&r<3.3;if(inB&&!tour.inBelt)caption('소행성대를 지나요',' 화성과 목성 사이. 수백만 개의 바위가 있지만 서로 평균 100만 km 넘게 떨어져 있어서 실제 탐사선도 부딪히지 않고 지나갔어요.',7);
+    tour.inBelt=inB;tour.lastR=r;
+    if(u>=1){tour.phase='orbit';tour.orbit={t:0,a:Math.atan2(sCam.position.z-g.B.z,sCam.position.x-g.B.x),p:pos.clone(),f:fwd.clone()};tour.done.push(L.b);tour.at=L.b;
+      renderArrive(L.b,tour.queue[0]);caption(`${tKo(L.b)} 도착`,` ${fmtKm(L.km)}를 날아왔어요`,4);}
+    return;}
+  if(tour.phase==='orbit'){const k=tour.leg.b,B=tPos(k),r=tR(k)*(BODIES[k].ring?1.9:1);const O=tour.orbit;O.t+=dt;tour.warp=0;
+    O.p.addScaledVector(O.f,dt*r*0.02);shipAt(O.p,O.f,0.12,dt);
+    const a=O.a+O.t*0.12;const el2=0.22+0.08*Math.sin(O.t*0.2);const R=r*(narrow?6.2:3.0);
+    const cp=B.clone().add(new THREE.Vector3(Math.cos(a)*Math.cos(el2)*R,Math.sin(el2)*R,Math.sin(a)*Math.cos(el2)*R));
+    const look=B.clone();if(!narrow){const rt=new THREE.Vector3().crossVectors(B.clone().sub(cp).normalize(),new THREE.Vector3(0,1,0)).normalize();look.addScaledVector(rt,r*0.7);}else look.y-=r*1.5;
+    setCam(cp,look,50,dt);
+    const nx=tour.queue[0];const tn=document.getElementById('tNext');if(nx&&tn){const rem=Math.max(0,Math.ceil(12-O.t));tn.textContent=`${rem}초 뒤 ${tKo(nx)}(으)로 출발해요`;}
+    if(nx&&O.t>12){tourCap.hidden=true;nextLeg(k);}
+    return;}}
+// mode button: first in the bar
+{const b=el('button',{id:'mTour','aria-pressed':'false'},'행성 여행');const m=$('#modes');m.insertBefore(b,m.firstChild);b.addEventListener('click',()=>{if(state.travel)return;if(tour.active)openMenuAt(tour.at&&tour.phase!=='leg'?tour.at:tour.from);else openTour();});
+ for(const id of ['mGround','mSystem','mGalaxy','mPlanet']){const x=$('#'+id);if(x)x.addEventListener('click',()=>{if(tour.active&&!tour.opening)endTour();if(id==='mSystem'&&state.mode==='system')$('#mSystem').setAttribute('aria-pressed','true');},true);}
+ $('#flyBtn').addEventListener('click',()=>{if(tour.active)endTour();},true);}
+addEventListener('keydown',e=>{if(!tour.active||e.target.closest('input,textarea,select'))return;if(e.key===' '&&tour.phase==='leg'){tour.paused=!tour.paused;renderHud();e.preventDefault();}if(e.key==='Escape')openMenuAt(tour.leg&&tour.phase==='leg'?tour.leg.a:(tour.at||tour.from));});
+
 /* ============================ LABEL LAYOUT ============================ */
 const plv=new THREE.Vector3();
 function place(elm,v,cam,show){if(!show){if(elm._v!==0){elm.style.display='none';elm._v=0;}return false;}
@@ -2438,7 +2615,7 @@ function frame(now){
     orbitT-=dt;if(orbitT<=0){updateOrbits(state.ms);orbitT=Math.abs(state.speed)>86400?0.1:2;}
     updateSystem();
     if(state.travel||state.sysAnim){} // target updated above after positions
-    if(lounge.on)updateLounge(dt);else if(fly.on)updateFly(dt);else applySysCam();
+    if(tour.active)updateTour(dt);else if(lounge.on)updateLounge(dt);else if(fly.on)updateFly(dt);else applySysCam();
   }
   starMat.uniforms.uTime.value=bodyPtsMat.uniforms.uTime.value=now/1000;updateToast(dt);
   if(state.mode!=='ground')updateSmall(state.mode==='system'?'system':'none');updatePlutoMesh();
@@ -2448,7 +2625,7 @@ function frame(now){
   if(pv.on){}else if(state.mode==='galaxy')renderer.render(galScene,galCam);
   else if(lounge.on&&state.mode==='system'){renderer.render(lpScene,lpCam);renderer.clearDepth();renderer.render(laScene,laCam);}
   else renderer.render(state.mode==='ground'?groundScene:sysScene,state.mode==='ground'?gCam:sCam);
-  updateWarp(dt,pv.on?pvWarp:state.mode==='galaxy'?galWarp:(state.travel?(state.sys.warp||0):(fly.on?fly.warp*0.8:0)),pv.on?pvCam.fov:state.mode==='galaxy'?galCam.fov:sCam.fov);
+  updateWarp(dt,pv.on?pvWarp:state.mode==='galaxy'?galWarp:(tour.active?tour.warp:state.travel?(state.sys.warp||0):(fly.on?fly.warp*0.8:0)),pv.on?pvCam.fov:state.mode==='galaxy'?galCam.fov:sCam.fov);
   if(warpLines.visible){renderer.clearDepth();renderer.render(fxScene,fxCam);}
   layoutLabels();
   hudT-=dt;if(hudT<=0){updateHUD();hudT=0.5;}
@@ -2460,7 +2637,7 @@ function frame(now){
   try{await loadSky();}catch(e){$('#loading').textContent='별 목록을 불러오지 못했어요. 새로고침해 주세요.';return;}
   P=positions(state.ms);updateOrbits(state.ms);updateSystem();
   $('#loading').hidden=true;updateBuildUI();layoutOverlays();
-  window.__byeolmaru={positions,bodyFrame,state,setPlace,setMode,select,focusSys,galView,galFly,startTravel,smallInfo,SMALL,toggleThird,smallSys,fly,startFly,stopFly,findEclipses,localView,lounge,startLounge,stopLounge,pv,openPlanet,flyToPlanet};toggleThird(state.third);$('#viewBtn').hidden=state.mode!=='ground';
+  window.__byeolmaru={tour,openTour,openMenuAt,startTrip,positions,bodyFrame,state,setPlace,setMode,select,focusSys,galView,galFly,startTravel,smallInfo,SMALL,toggleThird,smallSys,fly,startFly,stopFly,findEclipses,localView,lounge,startLounge,stopLounge,pv,openPlanet,flyToPlanet};toggleThird(state.third);openTour();$('#viewBtn').hidden=state.mode!=='ground';
   requestAnimationFrame(t=>{last=t;frame(t);});
 })();
 })();
